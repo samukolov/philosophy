@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 2: Виникнення науки та основні періоди її розвитку</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0a0a;
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+        
+        .slide {
+            min-height: 100vh;
+            padding: 120px 60px 60px;
+            position: relative;
+            scroll-snap-align: start;
+        }
+        
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            padding: 20px 60px;
+        }
+        
+        .nav-items {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        
+        .nav-items::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .nav-item {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-size: 14px;
+        }
+        
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .nav-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: transparent;
+        }
+        
+        .title-large {
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+        
+        .title-medium {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .accent-line {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            margin: 20px 0;
+        }
+        
+        .card-modern {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 32px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+        
+        .card-modern:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-4px);
+        }
+        
+        .timeline-vertical {
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        .timeline-vertical::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, #667eea, #764ba2);
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: 0;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: 3px solid #0a0a0a;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-number {
+            font-size: 120px;
+            font-weight: 900;
+            opacity: 0.1;
+            position: absolute;
+            right: 60px;
+            top: 120px;
+            line-height: 1;
+        }
+        
+        .grid-modern {
+            display: grid;
+            gap: 24px;
+        }
+        
+        @media (min-width: 768px) {
+            .grid-modern {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .grid-modern {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            border-left: 4px solid #667eea;
+            padding: 24px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 6px 12px;
+            background: rgba(102, 126, 234, 0.2);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 20px;
+            font-size: 14px;
+            margin: 4px;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navigation Bar -->
+    <nav class="nav-bar">
+        <div class="nav-items">
+            <div class="nav-item active" data-slide="0">Титул</div>
+            <div class="nav-item" data-slide="1">Поняття</div>
+            <div class="nav-item" data-slide="2">План</div>
+            <div class="nav-item" data-slide="3">Ґенеза</div>
+            <div class="nav-item" data-slide="4">Періодизація</div>
+            <div class="nav-item" data-slide="5">Античність</div>
+            <div class="nav-item" data-slide="6">Класична</div>
+            <div class="nav-item" data-slide="7">Революція</div>
+            <div class="nav-item" data-slide="8">Некласична</div>
+            <div class="nav-item" data-slide="9">Дисципліни</div>
+            <div class="nav-item" data-slide="10">Революції</div>
+            <div class="nav-item" data-slide="11">Постнекласична</div>
+            <div class="nav-item" data-slide="12">Висновки</div>
+        </div>
+    </nav>
+
+    <!-- Slide 1: Title -->
+    <section id="slide-0" class="slide flex items-center justify-center">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="mb-8">
+                <span class="text-2xl opacity-60">Тема 2</span>
+            </div>
+            <h1 class="title-large mb-6">
+                Виникнення науки<br>
+                <span class="gradient-text">та основні періоди</span><br>
+                її розвитку
+            </h1>
+            <div class="accent-line mx-auto"></div>
+            <p class="text-xl opacity-70 mt-8 max-w-2xl mx-auto">
+                Дисципліна: Філософія науки та професійна етика<br>
+                Спеціальність: 051 «Економіка» (Агрономія)
+            </p>
+        </div>
+    </section>
+
+    <!-- Slide 2: Concepts -->
+    <section id="slide-1" class="slide">
+        <div class="max-w-7xl mx-auto">
+            <div class="section-number">02</div>
+            <h2 class="title-medium mb-12">Основні поняття та категорії</h2>
+            <div class="grid-modern">
+                <div class="card-modern">
+                    <div class="text-sm opacity-60 mb-2">01</div>
+                    <h3 class="text-xl font-bold mb-3">Ґенеза науки</h3>
+                    <p class="opacity-80">Походження та виникнення науки як соціокультурного феномена</p>
+                </div>
+                <div class="card-modern">
+                    <div class="text-sm opacity-60 mb-2">02</div>
+                    <h3 class="text-xl font-bold mb-3">Періодизація</h3>
+                    <p class="opacity-80">Поділ історії науки на періоди за критеріями розвитку</p>
+                </div>
+                <div class="card-modern">
+                    <div class="text-sm opacity-60 mb-2">03</div>
+                    <h3 class="text-xl font-bold mb-3">Переднаука</h3>
+                    <p class="opacity-80">Донаукові форми пізнання, що передували виникненню науки</p>
+                </div>
+                <div class="card-modern">
+                    <div class="text-sm opacity-60 mb-2">04</div>
+                    <h3 class="text-xl font-bold mb-3">Натурфілософія</h3>
+                    <p class="opacity-80">Філософське вчення про природу, що поєднувало філософію та науку</p>
+                </div>
+                <div class="card-modern">
+                    <div class="text-sm opacity-60 mb-2">05</div>
+                    <h3 class="text-xl font-bold mb-3">Класичне природознавство</h3>
+                    <p class="opacity-80">Наука XVII-XIX ст. з механістичним світоглядом</p>
+                </div>
+                <div class="card-modern">
+                    <div class="text-sm opacity-60 mb-2">06</div>
+                    <h3 class="text-xl font-bold mb-3">Некласична наука</h3>
+                    <p class="opacity-80">Наука кінця XIX - початку XX ст. з новими парадигмами</p>
+                </div>
+                <div class="card-modern">
+                    <div class="text-sm opacity-60 mb-2">07</div>
+                    <h3 class="text-xl font-bold mb-3">Наукова революція</h3>
+                    <p class="opacity-80">Радикальна зміна наукових парадигм та методів</p>
+                </div>
+                <div class="card-modern">
+                    <div class="text-sm opacity-60 mb-2">08</div>
+                    <h3 class="text-xl font-bold mb-3">Екстерналізм</h3>
+                    <p class="opacity-80">Підхід, що пояснює розвиток науки зовнішніми факторами</p>
+                </div>
+                <div class="card-modern">
+                    <div class="text-sm opacity-60 mb-2">09</div>
+                    <h3 class="text-xl font-bold mb-3">Інтерналізм</h3>
+                    <p class="opacity-80">Підхід, що пояснює розвиток науки внутрішньою логікою</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 3: Plan -->
+    <section id="slide-2" class="slide">
+        <div class="max-w-6xl mx-auto">
+            <div class="section-number">03</div>
+            <h2 class="title-medium mb-16">План теми</h2>
+            <div class="space-y-8">
+                <div class="card-modern">
+                    <div class="flex items-start gap-6">
+                        <div class="text-6xl font-black gradient-text">1</div>
+                        <div class="flex-1">
+                            <h3 class="text-3xl font-bold mb-4">Ґенеза науки та проблема періодизації її історії</h3>
+                            <p class="text-lg opacity-70">Виникнення науки та основні підходи до періодизації</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-modern">
+                    <div class="flex items-start gap-6">
+                        <div class="text-6xl font-black gradient-text">2</div>
+                        <div class="flex-1">
+                            <h3 class="text-3xl font-bold mb-4">Формування науки як сфери професійної діяльності</h3>
+                            <p class="text-lg opacity-70">Становлення науки як окремої соціальної інституції</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-modern">
+                    <div class="flex items-start gap-6">
+                        <div class="text-6xl font-black gradient-text">3</div>
+                        <div class="flex-1">
+                            <h3 class="text-3xl font-bold mb-4">Постнекласична наука та її особливості</h3>
+                            <p class="text-lg opacity-70">Сучасна наука та її характерні риси</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 4: Genesis -->
+    <section id="slide-3" class="slide">
+        <div class="max-w-5xl mx-auto">
+            <div class="section-number">04</div>
+            <h2 class="title-medium mb-12">Ґенеза науки та проблема періодизації</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div class="card-modern">
+                    <h3 class="text-2xl font-bold mb-4 text-yellow-400">Переднаука</h3>
+                    <ul class="space-y-3 opacity-80">
+                        <li>• Емпіричне знання</li>
+                        <li>• Традиційність</li>
+                        <li>• Відсутність системності</li>
+                        <li>• Релігійно-міфологічний контекст</li>
+                    </ul>
+                </div>
+                <div class="card-modern">
+                    <h3 class="text-2xl font-bold mb-4 text-green-400">Наука</h3>
+                    <ul class="space-y-3 opacity-80">
+                        <li>• Теоретичне знання</li>
+                        <li>• Системність</li>
+                        <li>• Методологічна обґрунтованість</li>
+                        <li>• Експериментальна перевірка</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 5: Periodization -->
+    <section id="slide-4" class="slide">
+        <div class="max-w-6xl mx-auto">
+            <div class="section-number">05</div>
+            <h2 class="title-medium mb-16">Періодизація історії науки</h2>
+            <div class="timeline-vertical space-y-12">
+                <div class="relative pl-12">
+                    <div class="timeline-dot"></div>
+                    <div class="card-modern">
+                        <div class="text-sm opacity-60 mb-2">VI ст. до н.е. - V ст. н.е.</div>
+                        <h3 class="text-2xl font-bold mb-3">Античність</h3>
+                        <p class="opacity-80 mb-4">Перші форми теоретичного освоєння дійсності в античному полісі</p>
+                        <div>
+                            <span class="tag">Натурфілософія</span>
+                            <span class="tag">Математика</span>
+                            <span class="tag">Логіка</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative pl-12">
+                    <div class="timeline-dot"></div>
+                    <div class="card-modern">
+                        <div class="text-sm opacity-60 mb-2">V - XV ст.</div>
+                        <h3 class="text-2xl font-bold mb-3">Середньовіччя</h3>
+                        <p class="opacity-80 mb-4">Наука в контексті релігійного світогляду</p>
+                        <div>
+                            <span class="tag">Схоластика</span>
+                            <span class="tag">Арабська наука</span>
+                            <span class="tag">Університети</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative pl-12">
+                    <div class="timeline-dot"></div>
+                    <div class="card-modern">
+                        <div class="text-sm opacity-60 mb-2">XVI - XVIII ст.</div>
+                        <h3 class="text-2xl font-bold mb-3">Новий час</h3>
+                        <p class="opacity-80 mb-4">Формування класичного природознавства</p>
+                        <div>
+                            <span class="tag">Наукова революція</span>
+                            <span class="tag">Експеримент</span>
+                            <span class="tag">Механіцизм</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative pl-12">
+                    <div class="timeline-dot"></div>
+                    <div class="card-modern">
+                        <div class="text-sm opacity-60 mb-2">XIX ст.</div>
+                        <h3 class="text-2xl font-bold mb-3">XIX століття</h3>
+                        <p class="opacity-80 mb-4">Дисциплінарна організація науки</p>
+                        <div>
+                            <span class="tag">Спеціалізація</span>
+                            <span class="tag">Університети</span>
+                            <span class="tag">Професійні спільноти</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative pl-12">
+                    <div class="timeline-dot"></div>
+                    <div class="card-modern">
+                        <div class="text-sm opacity-60 mb-2">XX ст.</div>
+                        <h3 class="text-2xl font-bold mb-3">XX століття</h3>
+                        <p class="opacity-80 mb-4">Некласична та постнекласична наука</p>
+                        <div>
+                            <span class="tag">Квантова механіка</span>
+                            <span class="tag">Міждисциплінарність</span>
+                            <span class="tag">Екологія</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 6: Antiquity -->
+    <section id="slide-5" class="slide">
+        <div class="max-w-5xl mx-auto">
+            <div class="section-number">06</div>
+            <h2 class="title-medium mb-12">Становлення перших форм теоретичного освоєння дійсності в античному полісі</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div class="card-modern">
+                    <h4 class="text-xl font-bold mb-4 text-blue-400">Умови виникнення</h4>
+                    <ul class="space-y-2 opacity-80">
+                        <li>✓ Демократичний поліс</li>
+                        <li>✓ Вільний час для мислення</li>
+                        <li>✓ Критичне ставлення до традицій</li>
+                        <li>✓ Діалог та дискусія</li>
+                    </ul>
+                </div>
+                <div class="card-modern">
+                    <h4 class="text-xl font-bold mb-4 text-green-400">Досягнення</h4>
+                    <ul class="space-y-2 opacity-80">
+                        <li>✓ Математика (Піфагор, Евклід)</li>
+                        <li>✓ Фізика (Архімед)</li>
+                        <li>✓ Логіка (Арістотель)</li>
+                        <li>✓ Астрономія (Птолемей)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <p class="opacity-90">Спостереження та розуміння природи через логічне мислення та геометричні моделі. Наука була тісно пов'язана з філософією.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 7: Classical Science -->
+    <section id="slide-6" class="slide">
+        <div class="max-w-6xl mx-auto">
+            <div class="section-number">07</div>
+            <h2 class="title-medium mb-12">Класичне природознавство</h2>
+            <div class="card-modern mb-8">
+                <h3 class="text-3xl font-bold mb-8 gradient-text">Основні методологічні принципи</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Механіцизм</h4>
+                        <p class="opacity-70">Світ як механізм, що підкоряється законам механіки</p>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Детермінізм</h4>
+                        <p class="opacity-70">Всі події мають причини та можуть бути передбачені</p>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Редукціонізм</h4>
+                        <p class="opacity-70">Складне можна звести до простого</p>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">Об'єктивність</h4>
+                        <p class="opacity-70">Наукове знання незалежне від спостерігача</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-4">
+                <span class="tag">Галілео Галілей</span>
+                <span class="tag">Ісаак Ньютон</span>
+                <span class="tag">Рене Декарт</span>
+                <span class="tag">Френсіс Бекон</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 8: Revolution -->
+    <section id="slide-7" class="slide">
+        <div class="max-w-6xl mx-auto">
+            <div class="section-number">08</div>
+            <h2 class="title-medium mb-12">Революція в природознавстві кінця ХІХ – початку ХХ століть</h2>
+            <div class="space-y-6">
+                <div class="card-modern border-l-4 border-red-400">
+                    <h3 class="text-2xl font-bold mb-3 text-red-400">Квантова механіка (1900-1927)</h3>
+                    <p class="opacity-70 mb-2">Планк, Ейнштейн, Бор, Гейзенберг, Шредінгер</p>
+                    <p class="opacity-80">Підрив класичної механіки: принцип невизначеності, квантування енергії, хвильово-корпускулярний дуалізм</p>
+                </div>
+                <div class="card-modern border-l-4 border-blue-400">
+                    <h3 class="text-2xl font-bold mb-3 text-blue-400">Теорія відносності (1905-1915)</h3>
+                    <p class="opacity-70 mb-2">Альберт Ейнштейн</p>
+                    <p class="opacity-80">Відмова від абсолютного простору та часу, еквівалентність маси та енергії (E=mc²)</p>
+                </div>
+                <div class="card-modern border-l-4 border-green-400">
+                    <h3 class="text-2xl font-bold mb-3 text-green-400">Наслідки революції</h3>
+                    <ul class="opacity-80 space-y-2">
+                        <li>• Відмова від детермінізму</li>
+                        <li>• Відносність спостереження</li>
+                        <li>• Неможливість повного опису системи</li>
+                        <li>• Нова картина світу</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 9: Non-classical -->
+    <section id="slide-8" class="slide">
+        <div class="max-w-6xl mx-auto">
+            <div class="section-number">09</div>
+            <h2 class="title-medium mb-12">Становлення некласичної науки</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div class="card-modern">
+                    <h3 class="text-2xl font-bold mb-6 text-purple-400">Класична наука</h3>
+                    <ul class="space-y-3 opacity-80">
+                        <li>✓ Детермінізм</li>
+                        <li>✓ Об'єктивність</li>
+                        <li>✓ Редукціонізм</li>
+                        <li>✓ Механіцизм</li>
+                        <li>✓ Лінійність</li>
+                    </ul>
+                </div>
+                <div class="card-modern">
+                    <h3 class="text-2xl font-bold mb-6 text-cyan-400">Некласична наука</h3>
+                    <ul class="space-y-3 opacity-80">
+                        <li>✓ Статистичність</li>
+                        <li>✓ Відносність спостереження</li>
+                        <li>✓ Холізм</li>
+                        <li>✓ Системність</li>
+                        <li>✓ Нелінійність</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <h4 class="text-xl font-bold mb-3">Приклад з агрономії:</h4>
+                <p class="opacity-90">Перехід від лінійних моделей урожайності до системного підходу, що враховує екологічні взаємодії, нелінійність процесів та вплив спостерігача на експеримент.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 10: Disciplines -->
+    <section id="slide-9" class="slide">
+        <div class="max-w-5xl mx-auto">
+            <div class="section-number">10</div>
+            <h2 class="title-medium mb-12">Виникнення дисциплінарно організованої науки</h2>
+            <div class="card-modern">
+                <h3 class="text-2xl font-bold mb-8">Ознаки дисциплінарної організації:</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex items-start gap-4">
+                        <div class="text-3xl font-black gradient-text">1</div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">Спеціалізація</h4>
+                            <p class="opacity-70">Поділ на окремі галузі знань з власними методами</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="text-3xl font-black gradient-text">2</div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">Професіоналізація</h4>
+                            <p class="opacity-70">Наука стає професією з підготовкою фахівців</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="text-3xl font-black gradient-text">3</div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">Інституціалізація</h4>
+                            <p class="opacity-70">Університети, академії, наукові товариства</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="text-3xl font-black gradient-text">4</div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">Публікаційна система</h4>
+                            <p class="opacity-70">Наукові журнали, конференції, рецензування</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 11: Scientific Revolution -->
+    <section id="slide-10" class="slide">
+        <div class="max-w-6xl mx-auto">
+            <div class="section-number">11</div>
+            <h2 class="title-medium mb-12">Наукова революція та становлення постнекласичної науки</h2>
+            <div class="card-modern mb-8">
+                <h3 class="text-3xl font-bold mb-6 gradient-text">Що таке наукова революція?</h3>
+                <p class="text-xl mb-8 opacity-80">Радикальна зміна наукових парадигм, методів та картин світу</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white bg-opacity-5 rounded-lg p-6">
+                        <h4 class="font-bold text-lg mb-2">Зміна парадигм</h4>
+                        <p class="opacity-70 text-sm">Нові способи мислення про світ</p>
+                    </div>
+                    <div class="bg-white bg-opacity-5 rounded-lg p-6">
+                        <h4 class="font-bold text-lg mb-2">Нові методи</h4>
+                        <p class="opacity-70 text-sm">Інноваційні підходи до дослідження</p>
+                    </div>
+                    <div class="bg-white bg-opacity-5 rounded-lg p-6">
+                        <h4 class="font-bold text-lg mb-2">Нова картина світу</h4>
+                        <p class="opacity-70 text-sm">Фундаментальні зміни у розумінні реальності</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card-modern">
+                <h4 class="text-xl font-bold mb-4">Приклади наукових революцій:</h4>
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                        <span>Коперніканська революція (XVI ст.)</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                        <span>Ньютонівська революція (XVII ст.)</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-2 h-2 bg-purple-400 rounded-full"></div>
+                        <span>Ейнштейнівська революція (XX ст.)</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-2 h-2 bg-red-400 rounded-full"></div>
+                        <span>Біологічна революція (XX-XXI ст.)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 12: Post-nonclassical -->
+    <section id="slide-11" class="slide">
+        <div class="max-w-6xl mx-auto">
+            <div class="section-number">12</div>
+            <h2 class="title-medium mb-12">Постнекласична наука та її особливості</h2>
+            <div class="card-modern mb-8">
+                <h3 class="text-2xl font-bold mb-8">Основні риси постнекласичної науки:</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="border-l-4 border-green-400 pl-4">
+                        <h4 class="text-xl font-bold mb-2 text-green-400">Міждисциплінарність</h4>
+                        <p class="opacity-70">Інтеграція різних галузей знань</p>
+                    </div>
+                    <div class="border-l-4 border-blue-400 pl-4">
+                        <h4 class="text-xl font-bold mb-2 text-blue-400">Екологічність</h4>
+                        <p class="opacity-70">Врахування впливу на довкілля</p>
+                    </div>
+                    <div class="border-l-4 border-purple-400 pl-4">
+                        <h4 class="text-xl font-bold mb-2 text-purple-400">Системність</h4>
+                        <p class="opacity-70">Холістичний підхід до досліджень</p>
+                    </div>
+                    <div class="border-l-4 border-orange-400 pl-4">
+                        <h4 class="text-xl font-bold mb-2 text-orange-400">Людиновимірність</h4>
+                        <p class="opacity-70">Врахування людського фактора</p>
+                    </div>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <h4 class="text-2xl font-bold mb-4">Приклад з агрономії:</h4>
+                <p class="text-lg opacity-90">Сучасна агрономія - це міждисциплінарна наука, що поєднує біологію, хімію, екологію, економіку та соціологію. Вона враховує екологічні наслідки, прагне до стійкого розвитку та орієнтована на людину.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 13: Conclusions -->
+    <section id="slide-12" class="slide flex items-center justify-center">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="section-number" style="opacity: 0.05;">13</div>
+            <h2 class="title-medium mb-16">Висновки</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="card-modern text-left">
+                    <h3 class="text-2xl font-bold mb-6">Ключові ідеї:</h3>
+                    <ul class="space-y-3 opacity-80">
+                        <li>• Наука пройшла довгий шлях від переднауки до постнекласичної науки</li>
+                        <li>• Кожен період має свої особливості та методологічні принципи</li>
+                        <li>• Наукові революції змінюють парадигми та картини світу</li>
+                        <li>• Сучасна наука характеризується міждисциплінарністю та екологічністю</li>
+                    </ul>
+                </div>
+                <div class="card-modern text-left">
+                    <h3 class="text-2xl font-bold mb-6">Література:</h3>
+                    <p class="opacity-80 mb-6">6, 7, 8, 10, 14, 24, 26</p>
+                    <h4 class="text-xl font-bold mb-4">Першоджерела:</h4>
+                    <p class="opacity-80">9, 13, 23</p>
+                </div>
+            </div>
+            <div class="text-4xl font-bold mb-6">Дякуємо за увагу!</div>
+            <p class="text-xl opacity-70">Питання та обговорення</p>
+        </div>
+    </section>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            // Update active nav item on scroll
+            const observerOptions = {
+                root: null,
+                rootMargin: '-50% 0px -50% 0px',
+                threshold: 0
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const slideId = entry.target.id;
+                        const slideIndex = parseInt(slideId.split('-')[1]);
+                        
+                        navItems.forEach((item, index) => {
+                            if (index === slideIndex) {
+                                item.classList.add('active');
+                            } else {
+                                item.classList.remove('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+            
+            slides.forEach(slide => observer.observe(slide));
+            
+            // Click on nav item to scroll to slide
+            navItems.forEach((item, index) => {
+                item.addEventListener('click', function() {
+                    const targetSlide = document.getElementById(`slide-${index}`);
+                    if (targetSlide) {
+                        targetSlide.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

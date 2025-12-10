@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конспекти першоджерел - Філософія науки та професійна етика</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            color: #666;
+        }
+        
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .note-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid #667eea;
+        }
+        
+        .note-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        
+        .note-card.pending {
+            opacity: 0.6;
+            border-left-color: #ccc;
+        }
+        
+        .note-number {
+            font-size: 0.9rem;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .note-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .note-author {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        .note-status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .note-status.pending {
+            background: #f0f0f0;
+            color: #999;
+        }
+        
+        .note-status.completed {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .note-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .note-link:hover {
+            color: #764ba2;
+        }
+        
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        
+        .info-box h3 {
+            color: #2196F3;
+            margin-bottom: 10px;
+        }
+        
+        .info-box ul {
+            margin-left: 20px;
+            color: #555;
+        }
+        
+        .info-box li {
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+            
+            .notes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Конспекти першоджерел</h1>
+            <p>Філософія науки та професійна етика</p>
+        </div>
+        
+        <div class="info-box">
+            <h3>Формат конспектів:</h3>
+            <ul>
+                <li>Структуровані з виділенням ключових ідей</li>
+                <li>Власні коментарі та рефлексії</li>
+                <li>Зв'язки з темою дисертації (агрономія)</li>
+                <li>Візуальні елементи (схеми, таблиці)</li>
+            </ul>
+        </div>
+        
+        <div class="notes-grid">
+            <div class="note-card pending">
+                <div class="note-number">Конспект 1</div>
+                <h2 class="note-title">Покликання науки</h2>
+                <p class="note-author">Макс Вебер</p>
+                <a href="1_weber.html" class="note-link">Переглянути →</a>
+            </div>
+            
+            <div class="note-card pending">
+                <div class="note-number">Конспект 2</div>
+                <h2 class="note-title">Структура наукових революцій</h2>
+                <p class="note-author">Томас Кун</p>
+                <a href="2_kuhn.html" class="note-link">Переглянути →</a>
+            </div>
+            
+            <div class="note-card pending">
+                <div class="note-number">Конспект 3</div>
+                <h2 class="note-title">Наука і антинаука</h2>
+                <p class="note-author">Джеральд Холтон</p>
+                <a href="3_holton.html" class="note-link">Переглянути →</a>
+            </div>
+            
+            <div class="note-card pending">
+                <div class="note-number">Конспект 4</div>
+                <h2 class="note-title">Наука в суспільстві</h2>
+                <p class="note-author">Пол Феєрабенд</p>
+                <a href="4_feyerabend.html" class="note-link">Переглянути →</a>
+            </div>
+            
+            <div class="note-card pending">
+                <div class="note-number">Конспект 5</div>
+                <h2 class="note-title">Наука, технологія і суспільство</h2>
+                <p class="note-author">Роберт Мертон</p>
+                <a href="5_merton.html" class="note-link">Переглянути →</a>
+            </div>
+            
+            <div class="note-card pending">
+                <div class="note-number">Конспект 6</div>
+                <h2 class="note-title">Ноосфера</h2>
+                <p class="note-author">Володимир Вернадський</p>
+                <a href="6_vernadsky.html" class="note-link">Переглянути →</a>
+            </div>
+            
+            <div class="note-card pending">
+                <div class="note-number">Конспект 7</div>
+                <h2 class="note-title">Принцип відповідальності</h2>
+                <p class="note-author">Ганс Йонас</p>
+                <a href="7_jonas.html" class="note-link">Переглянути →</a>
+            </div>
+            
+            <div class="note-card pending">
+                <div class="note-number">Конспект 8</div>
+                <h2 class="note-title">Культура і етика</h2>
+                <p class="note-author">Альберт Швейцер</p>
+                <a href="8_schweitzer.html" class="note-link">Переглянути →</a>
+            </div>
+            
+            <div class="note-card pending">
+                <div class="note-number">Конспект 9</div>
+                <h2 class="note-title">Гносеологічні та логічні основи науки</h2>
+                <p class="note-author">Павло Копнін</p>
+                <a href="9_kopnin.html" class="note-link">Переглянути →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

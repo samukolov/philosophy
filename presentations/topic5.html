@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 5: Етика як філософська та наукова дисципліна</title>
+    
+    <!-- Google Fonts - Bold, impactful fonts for Banksy style -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto+Condensed:wght@300;400;700&family=Anton&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+        }
+        
+        body {
+            font-family: 'Roboto Condensed', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+            cursor: default;
+        }
+        
+        /* Banksy-style slide container */
+        .slide {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            scroll-snap-align: start;
+            position: relative;
+            padding: 60px 40px;
+            background: #0a0a0a;
+            overflow: hidden;
+        }
+        
+        /* Urban texture overlay */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(255, 255, 255, 0.02) 2px,
+                    rgba(255, 255, 255, 0.02) 4px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(255, 255, 255, 0.02) 2px,
+                    rgba(255, 255, 255, 0.02) 4px
+                );
+            pointer-events: none;
+            opacity: 0.3;
+        }
+        
+        /* Stencil-style text effect */
+        .stencil-text {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            text-shadow: 
+                3px 3px 0px #000,
+                -1px -1px 0px #000,
+                1px -1px 0px #000,
+                -1px 1px 0px #000;
+            position: relative;
+            display: inline-block;
+        }
+        
+        /* Red accent for Banksy style */
+        .red-accent {
+            color: #ff0000;
+            text-shadow: 
+                3px 3px 0px #000,
+                -1px -1px 0px #000,
+                1px -1px 0px #000,
+                -1px 1px 0px #000;
+        }
+        
+        /* Title slide */
+        .title-slide {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+        }
+        
+        .main-title {
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(3rem, 8vw, 8rem);
+            text-align: center;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            text-shadow: 
+                4px 4px 0px #000,
+                -2px -2px 0px #000,
+                2px -2px 0px #000,
+                -2px 2px 0px #000;
+        }
+        
+        .subtitle {
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: clamp(1.2rem, 3vw, 2.5rem);
+            text-align: center;
+            color: #cccccc;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-weight: 300;
+        }
+        
+        /* Content container */
+        .content {
+            max-width: 1200px;
+            width: 100%;
+            z-index: 1;
+            position: relative;
+        }
+        
+        /* Section titles */
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            text-align: center;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #ffffff;
+            text-shadow: 
+                3px 3px 0px #000,
+                -1px -1px 0px #000,
+                1px -1px 0px #000,
+                -1px 1px 0px #000;
+        }
+        
+        /* Stencil boxes for content */
+        .stencil-box {
+            background: #1a1a1a;
+            border: 4px solid #ffffff;
+            padding: 40px;
+            margin: 30px 0;
+            position: relative;
+            box-shadow: 
+                8px 8px 0px #000,
+                inset 0 0 0 2px #000;
+        }
+        
+        .stencil-box::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 0, 0, 0.1) 50%, transparent 70%);
+            z-index: -1;
+        }
+        
+        .stencil-box h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: #ffffff;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            text-shadow: 2px 2px 0px #000;
+        }
+        
+        .stencil-box p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            line-height: 1.8;
+            color: #e0e0e0;
+            margin-bottom: 15px;
+        }
+        
+        /* List items with stencil style */
+        .stencil-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .stencil-list li {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            line-height: 2;
+            padding: 15px 0;
+            padding-left: 40px;
+            position: relative;
+            color: #e0e0e0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .stencil-list li::before {
+            content: '■';
+            position: absolute;
+            left: 0;
+            color: #ff0000;
+            font-size: 1.5em;
+            text-shadow: 2px 2px 0px #000;
+        }
+        
+        /* Grid layout for concepts */
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .concept-card {
+            background: #1a1a1a;
+            border: 3px solid #ffffff;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            box-shadow: 6px 6px 0px #000;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .concept-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0px #000;
+        }
+        
+        .concept-card h4 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0px #000;
+        }
+        
+        .concept-card p {
+            font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+            color: #cccccc;
+            line-height: 1.6;
+        }
+        
+        /* Dilemma boxes */
+        .dilemma-box {
+            background: #1a1a1a;
+            border-left: 6px solid #ff0000;
+            border-right: 6px solid #ff0000;
+            padding: 40px;
+            margin: 30px 0;
+            position: relative;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.2);
+        }
+        
+        .dilemma-box h4 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+            color: #ff0000;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            text-shadow: 2px 2px 0px #000;
+        }
+        
+        /* Navigation arrows */
+        .nav-arrow {
+            position: fixed;
+            right: 30px;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.7);
+            border: 3px solid #ffffff;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 4px 4px 0px #000;
+        }
+        
+        .nav-arrow:hover {
+            background: #ff0000;
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #000;
+        }
+        
+        .nav-arrow.up {
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .nav-arrow.down {
+            bottom: 50%;
+            transform: translateY(50%);
+        }
+        
+        .nav-arrow::before {
+            content: '';
+            width: 0;
+            height: 0;
+            border-style: solid;
+        }
+        
+        .nav-arrow.up::before {
+            border-width: 0 12px 20px 12px;
+            border-color: transparent transparent #ffffff transparent;
+        }
+        
+        .nav-arrow.down::before {
+            border-width: 20px 12px 0 12px;
+            border-color: #ffffff transparent transparent transparent;
+        }
+        
+        /* Slide counter */
+        .slide-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            border: 3px solid #ffffff;
+            padding: 15px 25px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            box-shadow: 4px 4px 0px #000;
+        }
+        
+        /* Quote style */
+        .quote-box {
+            background: #1a1a1a;
+            border-left: 8px solid #ff0000;
+            padding: 40px;
+            margin: 40px 0;
+            position: relative;
+            font-style: italic;
+            font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+            line-height: 1.8;
+            color: #e0e0e0;
+        }
+        
+        .quote-box::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 6rem;
+            color: #ff0000;
+            opacity: 0.3;
+            font-family: 'Oswald', sans-serif;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 40px 20px;
+            }
+            
+            .stencil-box {
+                padding: 25px;
+                border-width: 3px;
+            }
+            
+            .concepts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-arrow {
+                width: 50px;
+                height: 50px;
+                right: 20px;
+            }
+        }
+        
+        /* Graffiti-style decorative elements */
+        .graffiti-accent {
+            position: absolute;
+            font-family: 'Anton', sans-serif;
+            font-size: 8rem;
+            color: rgba(255, 255, 255, 0.03);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Arrows -->
+    <div class="nav-arrow up" onclick="scrollToPrevious()"></div>
+    <div class="nav-arrow down" onclick="scrollToNext()"></div>
+    
+    <!-- Slide Counter -->
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / <span id="total-slides">7</span>
+    </div>
+    
+    <!-- Slide 1: Title -->
+    <section class="slide title-slide" id="slide-1">
+        <div class="graffiti-accent" style="top: 10%; right: 5%; transform: rotate(-15deg);">ETHICS</div>
+        <div class="content">
+            <h1 class="main-title">
+                Етика як<br>
+                <span class="red-accent">філософська</span><br>
+                та наукова<br>
+                дисципліна
+            </h1>
+            <p class="subtitle">Мораль. Принципи. Відповідальність.</p>
+        </div>
+    </section>
+    
+    <!-- Slide 2: Мораль і етика: філософські основи -->
+    <section class="slide" id="slide-2">
+        <div class="graffiti-accent" style="bottom: 10%; left: 5%; transform: rotate(10deg);">MORALITY</div>
+        <div class="content">
+            <h2 class="section-title">Мораль і етика:<br>філософські основи</h2>
+            
+            <div class="stencil-box">
+                <h3>Що таке етика?</h3>
+                <p>Етика — це філософська дисципліна, що вивчає мораль, моральність та моральну поведінку людини. Вона досліджує питання добра і зла, моральних принципів та норм, які регулюють взаємини між людьми.</p>
+            </div>
+            
+            <div class="stencil-box">
+                <h3>Мораль vs Моральність</h3>
+                <ul class="stencil-list">
+                    <li><strong>Мораль</strong> — система норм, принципів та цінностей, що регулюють поведінку</li>
+                    <li><strong>Моральність</strong> — індивідуальна здатність людини до морального судження та дії</li>
+                    <li><strong>Етика</strong> — теоретичне осмислення моралі та моральності</li>
+                </ul>
+            </div>
+            
+            <div class="quote-box">
+                "Етика — це не те, що ми думаємо, а те, що ми робимо. Мораль — це не те, що ми говоримо, а те, як ми живемо."
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 3: Принципи етики та моральна практика -->
+    <section class="slide" id="slide-3">
+        <div class="graffiti-accent" style="top: 20%; left: 10%; transform: rotate(25deg);">PRINCIPLES</div>
+        <div class="content">
+            <h2 class="section-title">Принципи етики<br>та моральна практика</h2>
+            
+            <div class="concepts-grid">
+                <div class="concept-card">
+                    <h4>Добро</h4>
+                    <p>Позитивна моральна цінність, що сприяє розвитку та благополуччю</p>
+                </div>
+                
+                <div class="concept-card">
+                    <h4>Зло</h4>
+                    <p>Негативна моральна цінність, що завдає шкоди та перешкоджає розвитку</p>
+                </div>
+                
+                <div class="concept-card">
+                    <h4>Відповідальність</h4>
+                    <p>Здатність відповідати за свої вчинки та їх наслідки</p>
+                </div>
+                
+                <div class="concept-card">
+                    <h4>Свобода</h4>
+                    <p>Можливість вибору та дії відповідно до власних переконань</p>
+                </div>
+            </div>
+            
+            <div class="stencil-box">
+                <h3>Моральна регуляція поведінки</h3>
+                <p>Мораль регулює поведінку людини через систему норм, принципів та цінностей. Вона відрізняється від права тим, що спирається на внутрішні переконання та суспільну думку, а не на примус.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 4: Етика науки як розділ прикладної етики -->
+    <section class="slide" id="slide-4">
+        <div class="graffiti-accent" style="bottom: 15%; right: 8%; transform: rotate(-20deg);">SCIENCE</div>
+        <div class="content">
+            <h2 class="section-title">Етика науки:<br>розділ прикладної етики</h2>
+            
+            <div class="stencil-box">
+                <h3>Етос науки</h3>
+                <p>Етос науки — це система моральних норм та принципів, що регулюють наукову діяльність. Він включає чесність, об'єктивність, відкритість, критичність та відповідальність за результати досліджень.</p>
+            </div>
+            
+            <div class="stencil-box">
+                <h3>Предмет етики науки</h3>
+                <ul class="stencil-list">
+                    <li>Моральні аспекти наукової діяльності</li>
+                    <li>Відповідальність вчених за результати досліджень</li>
+                    <li>Етичні проблеми експериментів та досліджень</li>
+                    <li>Взаємодія науки та суспільства</li>
+                    <li>Етичні аспекти застосування наукових знань</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 5: Етичні дилеми у науці -->
+    <section class="slide" id="slide-5">
+        <div class="graffiti-accent" style="top: 5%; left: 5%; transform: rotate(15deg);">DILEMMA</div>
+        <div class="content">
+            <h2 class="section-title">Етичні дилеми<br>у науці</h2>
+            
+            <div class="dilemma-box">
+                <h4>Дилема 1: Наукова свобода vs Суспільна відповідальність</h4>
+                <p>Чи має вчений право досліджувати будь-що, чи повинен він враховувати можливі наслідки для суспільства? Де межа між свободою дослідження та відповідальністю за результати?</p>
+            </div>
+            
+            <div class="dilemma-box">
+                <h4>Дилема 2: Об'єктивність vs Суб'єктивні інтереси</h4>
+                <p>Як зберегти об'єктивність наукових досліджень, коли вони фінансуються приватними компаніями або державними структурами з власними інтересами?</p>
+            </div>
+            
+            <div class="dilemma-box">
+                <h4>Дилема 3: Публікація vs Конфіденційність</h4>
+                <p>Коли результати досліджень повинні бути опубліковані відкрито, а коли їх слід зберігати в таємниці з міркувань безпеки або етики?</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 6: Ключові поняття -->
+    <section class="slide" id="slide-6">
+        <div class="graffiti-accent" style="top: 30%; right: 3%; transform: rotate(-10deg);">CONCEPTS</div>
+        <div class="content">
+            <h2 class="section-title">Ключові поняття</h2>
+            
+            <div class="concepts-grid">
+                <div class="concept-card">
+                    <h4>Етика</h4>
+                    <p>Філософська дисципліна про мораль</p>
+                </div>
+                
+                <div class="concept-card">
+                    <h4>Мораль</h4>
+                    <p>Система норм та принципів</p>
+                </div>
+                
+                <div class="concept-card">
+                    <h4>Моральність</h4>
+                    <p>Індивідуальна здатність до морального судження</p>
+                </div>
+                
+                <div class="concept-card">
+                    <h4>Моральна свідомість</h4>
+                    <p>Усвідомлення моральних норм та принципів</p>
+                </div>
+                
+                <div class="concept-card">
+                    <h4>Моральна самосвідомість</h4>
+                    <p>Самооцінка власної моральної поведінки</p>
+                </div>
+                
+                <div class="concept-card">
+                    <h4>Прикладна етика</h4>
+                    <p>Застосування етичних принципів у конкретних сферах</p>
+                </div>
+                
+                <div class="concept-card">
+                    <h4>Етос науки</h4>
+                    <p>Моральні норми наукової діяльності</p>
+                </div>
+                
+                <div class="concept-card">
+                    <h4>Етика науки</h4>
+                    <p>Розділ прикладної етики про наукову діяльність</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 7: Висновки -->
+    <section class="slide title-slide" id="slide-7">
+        <div class="graffiti-accent" style="bottom: 20%; left: 10%; transform: rotate(20deg);">RESPONSIBILITY</div>
+        <div class="content">
+            <h1 class="main-title">
+                <span class="red-accent">Відповідальність</span><br>
+                — основа<br>
+                етики науки
+            </h1>
+            <div class="stencil-box" style="margin-top: 60px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                <p style="text-align: center; font-size: clamp(1.2rem, 2.5vw, 1.6rem);">
+                    Етика науки вимагає від вчених не лише професійної компетентності, але й моральної відповідальності за наслідки своїх досліджень та їх застосування в суспільстві.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+        
+        document.getElementById('total-slides').textContent = totalSlides;
+        
+        // Update slide counter on scroll
+        function updateSlideCounter() {
+            const scrollPosition = window.scrollY + window.innerHeight / 2;
+            slides.forEach((slide, index) => {
+                const slideTop = slide.offsetTop;
+                const slideBottom = slideTop + slide.offsetHeight;
+                if (scrollPosition >= slideTop && scrollPosition < slideBottom) {
+                    currentSlide = index;
+                    document.getElementById('current-slide').textContent = index + 1;
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', updateSlideCounter);
+        updateSlideCounter();
+        
+        // Navigation functions
+        function scrollToNext() {
+            if (currentSlide < totalSlides - 1) {
+                slides[currentSlide + 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        
+        function scrollToPrevious() {
+            if (currentSlide > 0) {
+                slides[currentSlide - 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+                e.preventDefault();
+                scrollToNext();
+            } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+                e.preventDefault();
+                scrollToPrevious();
+            }
+        });
+        
+        // Touch/swipe support for mobile
+        let touchStartY = 0;
+        let touchEndY = 0;
+        
+        document.addEventListener('touchstart', (e) => {
+            touchStartY = e.changedTouches[0].screenY;
+        });
+        
+        document.addEventListener('touchend', (e) => {
+            touchEndY = e.changedTouches[0].screenY;
+            handleSwipe();
+        });
+        
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartY - touchEndY;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    scrollToNext();
+                } else {
+                    scrollToPrevious();
+                }
+            }
+        }
+    </script>
+</body>
+</html>

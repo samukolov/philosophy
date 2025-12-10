@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 8: Професійна етика у контексті актуальних проблем сучасності</title>
+    
+    <!-- Google Fonts - Ukrainian style fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Roboto:wght@300;400;700&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #f5f1e8;
+            color: #2c1810;
+            overflow-x: hidden;
+        }
+        
+        /* Ukrainian color palette */
+        :root {
+            --ukr-blue: #0057b7;
+            --ukr-yellow: #ffd700;
+            --ukr-red: #c41e3a;
+            --ukr-green: #4a7c3f;
+            --ukr-brown: #8b4513;
+            --ukr-cream: #f5f1e8;
+            --ukr-wheat: #f4d03f;
+            --ukr-sky: #87ceeb;
+            --ukr-earth: #2c1810;
+        }
+        
+        /* Slide container */
+        .slide {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            scroll-snap-align: start;
+            position: relative;
+            padding: 80px 60px;
+            background: var(--ukr-cream);
+            overflow: hidden;
+        }
+        
+        /* Ukrainian pattern background */
+        .ukrainian-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 10px, var(--ukr-red) 10px, var(--ukr-red) 11px),
+                repeating-linear-gradient(-45deg, transparent, transparent 10px, var(--ukr-blue) 10px, var(--ukr-blue) 11px);
+            pointer-events: none;
+        }
+        
+        /* Decorative border */
+        .decorative-border {
+            position: absolute;
+            border: 8px solid;
+            border-image: linear-gradient(45deg, var(--ukr-blue), var(--ukr-yellow), var(--ukr-red)) 1;
+            border-radius: 4px;
+        }
+        
+        /* Content container */
+        .content {
+            max-width: 1200px;
+            width: 100%;
+            z-index: 1;
+            position: relative;
+        }
+        
+        /* Title styles */
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6.5rem);
+            font-weight: 900;
+            text-align: center;
+            line-height: 1.2;
+            margin-bottom: 40px;
+            color: var(--ukr-earth);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .title-accent {
+            color: var(--ukr-blue);
+        }
+        
+        .title-accent-yellow {
+            color: var(--ukr-yellow);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .title-accent-red {
+            color: var(--ukr-red);
+        }
+        
+        .subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.3rem, 3vw, 2.2rem);
+            text-align: center;
+            color: var(--ukr-brown);
+            font-style: italic;
+            margin-top: 30px;
+        }
+        
+        /* Section titles */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            margin-bottom: 60px;
+            line-height: 1.2;
+            color: var(--ukr-earth);
+            text-align: center;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--ukr-blue), var(--ukr-yellow), var(--ukr-red));
+            border-radius: 2px;
+        }
+        
+        /* Ukrainian card style */
+        .ukrainian-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 4px solid var(--ukr-blue);
+            border-radius: 8px;
+            padding: 40px;
+            margin: 30px 0;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .ukrainian-card::before {
+            content: '✦';
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            background: var(--ukr-cream);
+            padding: 5px 15px;
+            color: var(--ukr-red);
+            font-size: 1.5rem;
+        }
+        
+        .ukrainian-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .ukrainian-card.yellow {
+            border-color: var(--ukr-yellow);
+        }
+        
+        .ukrainian-card.yellow::before {
+            color: var(--ukr-yellow);
+        }
+        
+        .ukrainian-card.red {
+            border-color: var(--ukr-red);
+        }
+        
+        .ukrainian-card.red::before {
+            color: var(--ukr-red);
+        }
+        
+        .ukrainian-card.green {
+            border-color: var(--ukr-green);
+        }
+        
+        .ukrainian-card.green::before {
+            color: var(--ukr-green);
+        }
+        
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--ukr-blue);
+        }
+        
+        .card-content {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            line-height: 1.8;
+            color: var(--ukr-earth);
+        }
+        
+        /* List style with Ukrainian ornaments */
+        .ukrainian-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .ukrainian-list li {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            line-height: 2;
+            padding: 15px 0;
+            padding-left: 50px;
+            position: relative;
+            color: var(--ukr-earth);
+        }
+        
+        .ukrainian-list li::before {
+            content: '◈';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ukr-yellow);
+            font-size: 1.5em;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Grid layout */
+        .village-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .village-box {
+            background: rgba(255, 255, 255, 0.95);
+            border: 3px solid var(--ukr-green);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .village-box::after {
+            content: '☀';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 3rem;
+            opacity: 0.3;
+            color: var(--ukr-yellow);
+        }
+        
+        .village-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .village-box-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+            font-weight: 700;
+            color: var(--ukr-green);
+            margin-bottom: 15px;
+        }
+        
+        .village-box-content {
+            font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+            line-height: 1.6;
+            color: var(--ukr-earth);
+        }
+        
+        /* Problem boxes with Ukrainian style */
+        .problem-box {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(245, 241, 232, 0.95) 100%);
+            border-left: 6px solid var(--ukr-red);
+            border-right: 3px solid var(--ukr-blue);
+            border-top: 3px solid var(--ukr-yellow);
+            border-bottom: 3px solid var(--ukr-green);
+            padding: 40px;
+            margin: 30px 0;
+            border-radius: 8px;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .problem-box::before {
+            content: '⚠';
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            background: var(--ukr-cream);
+            padding: 10px 15px;
+            font-size: 2rem;
+            border-radius: 50%;
+            border: 3px solid var(--ukr-red);
+        }
+        
+        .problem-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--ukr-red);
+        }
+        
+        .problem-content {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            line-height: 1.8;
+            color: var(--ukr-earth);
+        }
+        
+        /* Decorative elements */
+        .sunflower {
+            position: absolute;
+            font-size: 4rem;
+            color: var(--ukr-yellow);
+            opacity: 0.2;
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .wheat {
+            position: absolute;
+            font-size: 3rem;
+            color: var(--ukr-wheat);
+            opacity: 0.15;
+        }
+        
+        /* Navigation */
+        .nav-arrows {
+            position: fixed;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .nav-arrow {
+            width: 60px;
+            height: 60px;
+            border: 3px solid var(--ukr-blue);
+            background: rgba(255, 255, 255, 0.9);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            color: var(--ukr-blue);
+            font-size: 1.8rem;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-arrow:hover {
+            background: var(--ukr-yellow);
+            border-color: var(--ukr-yellow);
+            color: var(--ukr-earth);
+            transform: scale(1.1);
+        }
+        
+        /* Slide counter */
+        .slide-counter {
+            position: fixed;
+            bottom: 40px;
+            left: 40px;
+            z-index: 1000;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--ukr-blue);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 25px;
+            border-radius: 30px;
+            border: 3px solid var(--ukr-yellow);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Background elements */
+        .field-background {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(180deg, transparent, var(--ukr-green) 50%, var(--ukr-green));
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .sky-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 300px;
+            background: linear-gradient(180deg, var(--ukr-sky), transparent);
+            opacity: 0.15;
+            z-index: 0;
+        }
+        
+        /* Quote style */
+        .quote-box {
+            background: rgba(255, 255, 255, 0.95);
+            border: 4px solid var(--ukr-yellow);
+            border-radius: 8px;
+            padding: 40px;
+            margin: 40px 0;
+            position: relative;
+            font-style: italic;
+            font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+            line-height: 1.8;
+            color: var(--ukr-earth);
+            text-align: center;
+        }
+        
+        .quote-box::before {
+            content: '"';
+            position: absolute;
+            top: -30px;
+            left: 30px;
+            font-size: 6rem;
+            color: var(--ukr-yellow);
+            opacity: 0.3;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 60px 30px;
+            }
+            
+            .village-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-arrows {
+                right: 20px;
+            }
+            
+            .slide-counter {
+                bottom: 20px;
+                left: 20px;
+                font-size: 1.2rem;
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Arrows -->
+    <div class="nav-arrows">
+        <div class="nav-arrow" onclick="scrollToPrevious()">↑</div>
+        <div class="nav-arrow" onclick="scrollToNext()">↓</div>
+    </div>
+    
+    <!-- Slide Counter -->
+    <div class="slide-counter">
+        <span id="current-slide">01</span> / <span id="total-slides">10</span>
+    </div>
+    
+    <!-- Slide 1: Title -->
+    <section class="slide" id="slide-1">
+        <div class="ukrainian-pattern"></div>
+        <div class="sky-background"></div>
+        <div class="field-background"></div>
+        <div class="sunflower" style="top: 10%; right: 10%;">🌻</div>
+        <div class="sunflower" style="top: 20%; left: 8%;">🌻</div>
+        <div class="wheat" style="bottom: 15%; left: 15%;">🌾</div>
+        <div class="wheat" style="bottom: 20%; right: 20%;">🌾</div>
+        
+        <div class="content">
+            <h1 class="main-title">
+                <span class="title-accent">Професійна</span><br>
+                <span class="title-accent-yellow">етика</span><br>
+                <span class="title-accent-red">у контексті</span><br>
+                актуальних проблем<br>
+                сучасності
+            </h1>
+            <p class="subtitle">Земля, наука, відповідальність</p>
+        </div>
+    </section>
+    
+    <!-- Slide 2: Процеси глобалізації -->
+    <section class="slide" id="slide-2">
+        <div class="ukrainian-pattern"></div>
+        <div class="content">
+            <h2 class="section-title">Процеси глобалізації та<br>сучасна наукова картина світу</h2>
+            
+            <div class="ukrainian-card">
+                <h3 class="card-title">Глобалізація та наука</h3>
+                <p class="card-content">
+                    Сучасна наука розвивається в умовах глобалізації, що створює нові можливості та виклики. Глобалізація сприяє обміну знаннями, спільним дослідженням та розв'язанню глобальних проблем, але також ставить питання про етичну відповідальність вчених перед усім людством.
+                </p>
+            </div>
+            
+            <div class="village-grid">
+                <div class="village-box">
+                    <h4 class="village-box-title">Інформаційне суспільство</h4>
+                    <p class="village-box-content">
+                        Наука відіграє ключову роль у формуванні інформаційного суспільства, де знання стає основним ресурсом розвитку.
+                    </p>
+                </div>
+                
+                <div class="village-box">
+                    <h4 class="village-box-title">Техногенна цивілізація</h4>
+                    <p class="village-box-content">
+                        Сучасна цивілізація характеризується техногенним розвитком, що вимагає етичного осмислення наслідків технологій.
+                    </p>
+                </div>
+                
+                <div class="village-box">
+                    <h4 class="village-box-title">Глобальні проблеми</h4>
+                    <p class="village-box-content">
+                        Наука має ключове значення у розв'язанні глобальних проблем: екологічних, соціальних, економічних.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 3: Ноосферна концепція -->
+    <section class="slide" id="slide-3">
+        <div class="ukrainian-pattern"></div>
+        <div class="sky-background"></div>
+        <div class="content">
+            <h2 class="section-title">Ноосферна концепція<br>стійкого розвитку</h2>
+            
+            <div class="ukrainian-card yellow">
+                <h3 class="card-title" style="color: var(--ukr-brown);">Ноосфера</h3>
+                <p class="card-content">
+                    Ноосфера — це сфера розуму, де людська діяльність стає визначальним фактором розвитку. Концепція ноосфери, розроблена В.І. Вернадським, передбачає гармонійну взаємодію людини, природи та науки.
+                </p>
+            </div>
+            
+            <div class="ukrainian-card green">
+                <h3 class="card-title" style="color: var(--ukr-green);">Стійкий розвиток</h3>
+                <ul class="ukrainian-list">
+                    <li>Екологічна стійкість — збереження природних ресурсів</li>
+                    <li>Соціальна справедливість — рівність та права людини</li>
+                    <li>Економічна ефективність — раціональне використання ресурсів</li>
+                    <li>Наукова відповідальність — етичне застосування знань</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 4: Етичні проблеми окремих дисциплін -->
+    <section class="slide" id="slide-4">
+        <div class="ukrainian-pattern"></div>
+        <div class="field-background"></div>
+        <div class="content">
+            <h2 class="section-title">Етичні проблеми<br>окремих наукових дисциплін</h2>
+            
+            <div class="village-grid">
+                <div class="ukrainian-card">
+                    <h4 class="card-title">Медицина</h4>
+                    <p class="card-content">
+                        Етичні питання експериментів на людях, клонування, евтаназії, доступу до медичної допомоги.
+                    </p>
+                </div>
+                
+                <div class="ukrainian-card yellow">
+                    <h4 class="card-title" style="color: var(--ukr-brown);">Агрономія</h4>
+                    <p class="card-content">
+                        Етичні аспекти ГМО, використання пестицидів, збереження біорізноманіття, продовольча безпека.
+                    </p>
+                </div>
+                
+                <div class="ukrainian-card green">
+                    <h4 class="card-title" style="color: var(--ukr-green);">Екологія</h4>
+                    <p class="card-content">
+                        Відповідальність за збереження навколишнього середовища, екологічна етика, стійкий розвиток.
+                    </p>
+                </div>
+                
+                <div class="ukrainian-card red">
+                    <h4 class="card-title" style="color: var(--ukr-red);">Інформаційні технології</h4>
+                    <p class="card-content">
+                        Конфіденційність даних, штучний інтелект, цифрові права, кібербезпека.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 5: Глобальні проблеми -->
+    <section class="slide" id="slide-5">
+        <div class="ukrainian-pattern"></div>
+        <div class="content">
+            <h2 class="section-title">Глобальні проблеми<br>сучасності</h2>
+            
+            <div class="problem-box">
+                <h4 class="problem-title">Екологічні проблеми</h4>
+                <p class="problem-content">
+                    Зміна клімату, забруднення навколишнього середовища, виснаження природних ресурсів, зникнення видів — все це вимагає етичної відповідальності від науки та вчених.
+                </p>
+            </div>
+            
+            <div class="problem-box">
+                <h4 class="problem-title">Соціальні проблеми</h4>
+                <p class="problem-content">
+                    Нерівність, бідність, голод, доступ до освіти та медичної допомоги — наука має працювати на благо всіх людей, а не лише привілейованих груп.
+                </p>
+            </div>
+            
+            <div class="problem-box">
+                <h4 class="problem-title">Технологічні виклики</h4>
+                <p class="problem-content">
+                    Штучний інтелект, біотехнології, нанотехнології — нові технології створюють нові етичні дилеми, що вимагають обережного підходу.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 6: Сучасна наука -->
+    <section class="slide" id="slide-6">
+        <div class="ukrainian-pattern"></div>
+        <div class="sky-background"></div>
+        <div class="sunflower" style="top: 15%; left: 5%;">🌻</div>
+        <div class="content">
+            <h2 class="section-title">Сучасна<br>"постнекласична" наука</h2>
+            
+            <div class="ukrainian-card">
+                <h3 class="card-title">Особливості постнекласичної науки</h3>
+                <ul class="ukrainian-list">
+                    <li><strong>Міждисциплінарність</strong> — інтеграція різних галузей знань</li>
+                    <li><strong>Екологічне знання</strong> — центральне місце екології у науці</li>
+                    <li><strong>Людиновимірність</strong> — врахування людського фактора</li>
+                    <li><strong>Синергетика</strong> — вивчення складних систем</li>
+                    <li><strong>Етична рефлексія</strong> — постійне осмислення наслідків</li>
+                </ul>
+            </div>
+            
+            <div class="quote-box">
+                "Сучасна наука повинна бути не лише об'єктивною, але й відповідальною перед людством та природою."
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 7: Етика вченого у сучасності -->
+    <section class="slide" id="slide-7">
+        <div class="ukrainian-pattern"></div>
+        <div class="field-background"></div>
+        <div class="wheat" style="bottom: 10%; right: 10%;">🌾</div>
+        <div class="content">
+            <h2 class="section-title">Трансформації етики<br>вченого</h2>
+            
+            <div class="village-grid">
+                <div class="ukrainian-card yellow">
+                    <h4 class="card-title" style="color: var(--ukr-brown);">Від локальної до глобальної</h4>
+                    <p class="card-content">
+                        Відповідальність вченого поширюється від локального рівня до глобального, враховуючи вплив на все людство.
+                    </p>
+                </div>
+                
+                <div class="ukrainian-card green">
+                    <h4 class="card-title" style="color: var(--ukr-green);">Екологічна свідомість</h4>
+                    <p class="card-content">
+                        Вчений має враховувати екологічні наслідки своїх досліджень та діяти на благо природи.
+                    </p>
+                </div>
+                
+                <div class="ukrainian-card">
+                    <h4 class="card-title">Соціальна відповідальність</h4>
+                    <p class="card-content">
+                        Наука повинна працювати на благо суспільства, забезпечуючи справедливий доступ до знань та технологій.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 8: Цифрова епоха -->
+    <section class="slide" id="slide-8">
+        <div class="ukrainian-pattern"></div>
+        <div class="content">
+            <h2 class="section-title">Етичні виклики<br>цифрової епохи</h2>
+            
+            <div class="ukrainian-card red">
+                <h3 class="card-title" style="color: var(--ukr-red);">Цифрові виклики</h3>
+                <ul class="ukrainian-list">
+                    <li><strong>Конфіденційність</strong> — захист персональних даних</li>
+                    <li><strong>Штучний інтелект</strong> — етика машинного навчання</li>
+                    <li><strong>Цифровий розрив</strong> — доступ до технологій</li>
+                    <li><strong>Кібербезпека</strong> — захист від кібератак</li>
+                    <li><strong>Автоматизація</strong> — етичні аспекти заміни праці</li>
+                </ul>
+            </div>
+            
+            <div class="problem-box">
+                <h4 class="problem-title">Професійна етика у цифрову епоху</h4>
+                <p class="problem-content">
+                    У цифрову епоху професійна етика набуває нових вимірів. Вчені та фахівці мають враховувати етичні аспекти цифрових технологій, забезпечувати справедливий доступ до інформації та захищати права людей у цифровому просторі.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 9: Агрономія та екологія -->
+    <section class="slide" id="slide-9">
+        <div class="ukrainian-pattern"></div>
+        <div class="sky-background"></div>
+        <div class="field-background"></div>
+        <div class="sunflower" style="top: 10%; right: 8%;">🌻</div>
+        <div class="wheat" style="bottom: 12%; left: 12%;">🌾</div>
+        <div class="wheat" style="bottom: 15%; right: 15%;">🌾</div>
+        <div class="content">
+            <h2 class="section-title">Етика у агрономії<br>та екології</h2>
+            
+            <div class="ukrainian-card green">
+                <h3 class="card-title" style="color: var(--ukr-green);">Етичні принципи агрономії</h3>
+                <ul class="ukrainian-list">
+                    <li>Збереження родючості ґрунту для майбутніх поколінь</li>
+                    <li>Раціональне використання водних ресурсів</li>
+                    <li>Збереження біорізноманіття</li>
+                    <li>Етичне використання ГМО та хімічних речовин</li>
+                    <li>Справедливий розподіл продовольчих ресурсів</li>
+                    <li>Екологічно стійке сільське господарство</li>
+                </ul>
+            </div>
+            
+            <div class="quote-box">
+                "Земля — це не спадщина наших батьків, а позика наших дітей. Ми маємо дбати про неї з етичною відповідальністю."
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 10: Висновки -->
+    <section class="slide" id="slide-10">
+        <div class="ukrainian-pattern"></div>
+        <div class="sky-background"></div>
+        <div class="field-background"></div>
+        <div class="sunflower" style="top: 8%; left: 10%;">🌻</div>
+        <div class="sunflower" style="top: 12%; right: 12%;">🌻</div>
+        <div class="wheat" style="bottom: 10%; left: 8%;">🌾</div>
+        <div class="wheat" style="bottom: 15%; right: 10%;">🌾</div>
+        
+        <div class="content">
+            <h1 class="main-title">
+                <span class="title-accent">Професійна етика</span><br>
+                <span class="title-accent-yellow">— основа</span><br>
+                <span class="title-accent-red">відповідального</span><br>
+                майбутнього
+            </h1>
+            
+            <div class="ukrainian-card" style="margin-top: 60px; max-width: 900px; margin-left: auto; margin-right: auto;">
+                <p class="card-content" style="text-align: center; font-size: clamp(1.2rem, 2vw, 1.6rem); line-height: 2;">
+                    У контексті актуальних проблем сучасності професійна етика стає не лише моральним обов'язком, але й необхідною умовою виживання людства. Відповідальність вчених перед суспільством, природою та майбутніми поколіннями — це основа стійкого розвитку та гармонійного співіснування.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+        
+        document.getElementById('total-slides').textContent = String(totalSlides).padStart(2, '0');
+        
+        // Update slide counter
+        function updateSlideCounter() {
+            const scrollPosition = window.scrollY + window.innerHeight / 2;
+            slides.forEach((slide, index) => {
+                const slideTop = slide.offsetTop;
+                const slideBottom = slideTop + slide.offsetHeight;
+                if (scrollPosition >= slideTop && scrollPosition < slideBottom) {
+                    currentSlide = index;
+                    document.getElementById('current-slide').textContent = String(index + 1).padStart(2, '0');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', updateSlideCounter);
+        updateSlideCounter();
+        
+        // Navigation functions
+        function scrollToNext() {
+            if (currentSlide < totalSlides - 1) {
+                slides[currentSlide + 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        
+        function scrollToPrevious() {
+            if (currentSlide > 0) {
+                slides[currentSlide - 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+                e.preventDefault();
+                scrollToNext();
+            } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+                e.preventDefault();
+                scrollToPrevious();
+            }
+        });
+        
+        // Touch/swipe support
+        let touchStartY = 0;
+        let touchEndY = 0;
+        
+        document.addEventListener('touchstart', (e) => {
+            touchStartY = e.changedTouches[0].screenY;
+        });
+        
+        document.addEventListener('touchend', (e) => {
+            touchEndY = e.changedTouches[0].screenY;
+            handleSwipe();
+        });
+        
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartY - touchEndY;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    scrollToNext();
+                } else {
+                    scrollToPrevious();
+                }
+            }
+        }
+    </script>
+</body>
+</html>

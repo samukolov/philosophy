@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 1: Філософія і наука в системі культури</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        .slide-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 80px 0;
+            scroll-snap-align: start;
+        }
+        
+        .slide-title {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 2rem;
+        }
+        
+        .slide-subtitle {
+            font-size: 1.5rem;
+            color: #34495e;
+            margin-bottom: 1.5rem;
+        }
+        
+        .concept-card {
+            border-left: 4px solid #3498db;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .agronomy-example {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+        
+        .timeline-item {
+            border-left: 3px solid #e74c3c;
+            padding-left: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #e74c3c;
+        }
+        
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+        }
+        
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #bdc3c7;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .nav-dot.active {
+            background: #3498db;
+            transform: scale(1.3);
+        }
+        
+        .icon-large {
+            font-size: 4rem;
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="0">
+    
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <div class="nav-dot active" data-slide="0"></div>
+        <div class="nav-dot" data-slide="1"></div>
+        <div class="nav-dot" data-slide="2"></div>
+        <div class="nav-dot" data-slide="3"></div>
+        <div class="nav-dot" data-slide="4"></div>
+        <div class="nav-dot" data-slide="5"></div>
+        <div class="nav-dot" data-slide="6"></div>
+        <div class="nav-dot" data-slide="7"></div>
+        <div class="nav-dot" data-slide="8"></div>
+        <div class="nav-dot" data-slide="9"></div>
+        <div class="nav-dot" data-slide="10"></div>
+        <div class="nav-dot" data-slide="11"></div>
+        <div class="nav-dot" data-slide="12"></div>
+    </div>
+
+    <!-- Slide 1: Титульний слайд -->
+    <section id="slide-0" class="slide-section bg-primary text-white">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-10">
+                    <i class="bi bi-lightbulb icon-large"></i>
+                    <h1 class="slide-title text-white">Філософія і наука<br>в системі культури</h1>
+                    <p class="lead fs-3">Тема 1</p>
+                    <p class="fs-5 mt-4">Дисципліна: Філософія науки та професійна етика</p>
+                    <p class="fs-6">Спеціальність: 051 «Економіка» (Агрономія)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 2: Основні поняття -->
+    <section id="slide-1" class="slide-section bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2 class="slide-title text-center mb-5">
+                        <i class="bi bi-bookmark-fill text-primary"></i> Основні поняття та категорії
+                    </h2>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="concept-card">
+                                <h5><i class="bi bi-eye"></i> Світогляд</h5>
+                                <p class="mb-0">Система уявлень про світ та місце людини в ньому</p>
+                            </div>
+                            <div class="concept-card">
+                                <h5><i class="bi bi-globe"></i> Картина світу</h5>
+                                <p class="mb-0">Цілісне уявлення про природу, суспільство та людину</p>
+                            </div>
+                            <div class="concept-card">
+                                <h5><i class="bi bi-mortarboard"></i> Філософія</h5>
+                                <p class="mb-0">Форма духовної діяльності, спрямована на постановку та вирішення фундаментальних питань</p>
+                            </div>
+                            <div class="concept-card">
+                                <h5><i class="bi bi-flask"></i> Наука</h5>
+                                <p class="mb-0">Систематизоване пізнання дійсності, що відображає об'єктивні закономірності</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="concept-card">
+                                <h5><i class="bi bi-diagram-3"></i> Філософія науки</h5>
+                                <p class="mb-0">Галузь філософії, що досліджує природу наукового знання та методів</p>
+                            </div>
+                            <div class="concept-card">
+                                <h5><i class="bi bi-lightbulb"></i> Пізнання</h5>
+                                <p class="mb-0">Процес отримання знань про об'єктивну дійсність</p>
+                            </div>
+                            <div class="concept-card">
+                                <h5><i class="bi bi-brain"></i> Гносеологія</h5>
+                                <p class="mb-0">Теорія пізнання, філософська дисципліна про пізнання</p>
+                            </div>
+                            <div class="concept-card">
+                                <h5><i class="bi bi-journal-text"></i> Епістемологія</h5>
+                                <p class="mb-0">Теорія наукового пізнання, дослідження природи знання</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 3: План теми -->
+    <section id="slide-2" class="slide-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <h2 class="slide-title text-center mb-5">
+                        <i class="bi bi-list-check text-success"></i> План теми
+                    </h2>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100 border-primary">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-1-circle-fill text-primary" style="font-size: 3rem;"></i>
+                                    <h4 class="card-title mt-3">Філософія як спосіб духовно-практичного осягнення світу</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100 border-success">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-2-circle-fill text-success" style="font-size: 3rem;"></i>
+                                    <h4 class="card-title mt-3">Наука і філософія: історичний та сутнісний взаємозв'язок</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100 border-warning">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-3-circle-fill text-warning" style="font-size: 3rem;"></i>
+                                    <h4 class="card-title mt-3">Філософія науки: предмет, проблематика та завдання</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 4: Філософія як спосіб духовно-практичного осягнення світу -->
+    <section id="slide-3" class="slide-section bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <h2 class="slide-title">
+                        <i class="bi bi-compass text-primary"></i> Філософія як спосіб духовно-практичного осягнення світу
+                    </h2>
+                    <div class="mt-4">
+                        <h4 class="text-primary">Структура філософії як системи знань:</h4>
+                        <ul class="list-group list-group-flush mt-3">
+                            <li class="list-group-item bg-light">
+                                <i class="bi bi-check-circle text-success"></i> <strong>Онтологія</strong> - вчення про буття
+                            </li>
+                            <li class="list-group-item bg-light">
+                                <i class="bi bi-check-circle text-success"></i> <strong>Гносеологія</strong> - теорія пізнання
+                            </li>
+                            <li class="list-group-item bg-light">
+                                <i class="bi bi-check-circle text-success"></i> <strong>Антропологія</strong> - вчення про людину
+                            </li>
+                            <li class="list-group-item bg-light">
+                                <i class="bi bi-check-circle text-success"></i> <strong>Соціальна філософія</strong> - вчення про суспільство
+                            </li>
+                            <li class="list-group-item bg-light">
+                                <i class="bi bi-check-circle text-success"></i> <strong>Етика</strong> - вчення про мораль
+                            </li>
+                            <li class="list-group-item bg-light">
+                                <i class="bi bi-check-circle text-success"></i> <strong>Естетика</strong> - вчення про прекрасне
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 5: Типи філософування -->
+    <section id="slide-4" class="slide-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <h2 class="slide-title text-center mb-5">Типи філософування</h2>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card border-info h-100">
+                                <div class="card-header bg-info text-white">
+                                    <h4><i class="bi bi-cpu"></i> Епістемний тип</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-text">Орієнтований на пізнання, раціональність, логіку та науковість. Акцент на об'єктивному знанні та істині.</p>
+                                    <ul>
+                                        <li>Раціональність</li>
+                                        <li>Системність</li>
+                                        <li>Логічність</li>
+                                        <li>Науковість</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-warning h-100">
+                                <div class="card-header bg-warning text-dark">
+                                    <h4><i class="bi bi-heart"></i> Софійний тип</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-text">Орієнтований на мудрість, цінності, духовність та життєвий досвід. Акцент на сенсі та призначенні.</p>
+                                    <ul>
+                                        <li>Мудрість</li>
+                                        <li>Цінності</li>
+                                        <li>Духовність</li>
+                                        <li>Життєвий досвід</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 6: Наука і філософія - історичний взаємозв'язок -->
+    <section id="slide-5" class="slide-section bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <h2 class="slide-title">
+                        <i class="bi bi-clock-history text-primary"></i> Наука і філософія: історичний взаємозв'язок
+                    </h2>
+                    <div class="timeline-item">
+                        <h5><strong>Античність</strong></h5>
+                        <p>Філософія та наука були єдиним цілим. Натурфілософія об'єднувала філософські та наукові знання.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h5><strong>Середньовіччя</strong></h5>
+                        <p>Філософія служила "служницею теології", наука розвивалася в рамках релігійного світогляду.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h5><strong>Новий час (XVII-XVIII ст.)</strong></h5>
+                        <p>Відокремлення науки від філософії. Формування класичного природознавства. Наука стає самостійною сферою.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h5><strong>Сучасність</strong></h5>
+                        <p>Взаємодія та взаємозбагачення. Філософія науки як окрема галузь. Методологічна функція філософії.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 7: Наука і філософія - сутнісний взаємозв'язок -->
+    <section id="slide-6" class="slide-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <h2 class="slide-title text-center mb-5">
+                        <i class="bi bi-diagram-2 text-success"></i> Наука і філософія: сутнісний взаємозв'язок
+                    </h2>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title text-primary">
+                                        <i class="bi bi-arrow-right-circle"></i> Спільні риси
+                                    </h5>
+                                    <ul class="list-unstyled">
+                                        <li><i class="bi bi-check text-success"></i> Раціональне пізнання</li>
+                                        <li><i class="bi bi-check text-success"></i> Системність</li>
+                                        <li><i class="bi bi-check text-success"></i> Критичність</li>
+                                        <li><i class="bi bi-check text-success"></i> Прагнення до істини</li>
+                                        <li><i class="bi bi-check text-success"></i> Використання понять та категорій</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title text-danger">
+                                        <i class="bi bi-arrow-left-circle"></i> Відмінності
+                                    </h5>
+                                    <ul class="list-unstyled">
+                                        <li><i class="bi bi-x text-danger"></i> Філософія - всезагальність, наука - конкретність</li>
+                                        <li><i class="bi bi-x text-danger"></i> Філософія - цінності, наука - факти</li>
+                                        <li><i class="bi bi-x text-danger"></i> Філософія - рефлексія, наука - дослідження</li>
+                                        <li><i class="bi bi-x text-danger"></i> Філософія - світогляд, наука - знання</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 8: Місце науки в системі культури -->
+    <section id="slide-7" class="slide-section bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <h2 class="slide-title text-center mb-5">
+                        <i class="bi bi-building text-warning"></i> Місце науки в системі культури
+                    </h2>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="text-center">
+                                <i class="bi bi-lightbulb-fill text-warning" style="font-size: 3rem;"></i>
+                                <h5 class="mt-3">Пізнавальна функція</h5>
+                                <p>Наука забезпечує об'єктивне знання про світ</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-center">
+                                <i class="bi bi-tools text-primary" style="font-size: 3rem;"></i>
+                                <h5 class="mt-3">Практична функція</h5>
+                                <p>Наука створює основу для технологій та інновацій</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-center">
+                                <i class="bi bi-people text-success" style="font-size: 3rem;"></i>
+                                <h5 class="mt-3">Соціальна функція</h5>
+                                <p>Наука впливає на розвиток суспільства та культури</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="agronomy-example mt-5">
+                        <h4><i class="bi bi-seedling"></i> Приклад з агрономії:</h4>
+                        <p class="mb-0">Агрономічна наука поєднує пізнавальну функцію (дослідження рослин), практичну (створення нових сортів) та соціальну (забезпечення продовольчої безпеки).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 9: Філософія науки - предмет -->
+    <section id="slide-8" class="slide-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <h2 class="slide-title">
+                        <i class="bi bi-book text-primary"></i> Філософія науки: предмет
+                    </h2>
+                    <div class="card mt-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Що вивчає філософія науки?</h5>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">
+                                    <strong>Природа наукового знання</strong> - що таке наукове знання, його особливості
+                                </li>
+                                <li class="list-group-item">
+                                    <strong>Методи наукового дослідження</strong> - як отримують наукові знання
+                                </li>
+                                <li class="list-group-item">
+                                    <strong>Структура наукового знання</strong> - як організоване наукове знання
+                                </li>
+                                <li class="list-group-item">
+                                    <strong>Динаміка науки</strong> - як розвивається наука, наукові революції
+                                </li>
+                                <li class="list-group-item">
+                                    <strong>Етика науки</strong> - моральні аспекти наукової діяльності
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 10: Філософія науки - проблематика -->
+    <section id="slide-9" class="slide-section bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <h2 class="slide-title text-center mb-5">
+                        <i class="bi bi-question-circle text-danger"></i> Філософія науки: проблематика
+                    </h2>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card border-danger h-100">
+                                <div class="card-header bg-danger text-white">
+                                    <h5>Проблема демаркації</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Як відрізнити науку від ненауки? Що робить знання науковим?</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-warning h-100">
+                                <div class="card-header bg-warning text-dark">
+                                    <h5>Проблема істини</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Що таке істина в науці? Чи можлива абсолютна істина?</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-info h-100">
+                                <div class="card-header bg-info text-white">
+                                    <h5>Проблема раціональності</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Що таке наукова раціональність? Чи завжди наука раціональна?</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-success h-100">
+                                <div class="card-header bg-success text-white">
+                                    <h5>Проблема прогресу</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Чи є прогрес у науці? Як відбувається розвиток науки?</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 11: Філософія науки - завдання -->
+    <section id="slide-10" class="slide-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <h2 class="slide-title text-center mb-5">
+                        <i class="bi bi-bullseye text-success"></i> Філософія науки: завдання
+                    </h2>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card text-center h-100">
+                                <div class="card-body">
+                                    <i class="bi bi-search text-primary" style="font-size: 3rem;"></i>
+                                    <h5 class="card-title mt-3">Аналіз</h5>
+                                    <p class="card-text">Аналіз структури та методів наукового пізнання</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-center h-100">
+                                <div class="card-body">
+                                    <i class="bi bi-lightbulb text-warning" style="font-size: 3rem;"></i>
+                                    <h5 class="card-title mt-3">Методологія</h5>
+                                    <p class="card-text">Розробка методологічних принципів наукового дослідження</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-center h-100">
+                                <div class="card-body">
+                                    <i class="bi bi-shield-check text-success" style="font-size: 3rem;"></i>
+                                    <h5 class="card-title mt-3">Критика</h5>
+                                    <p class="card-text">Критичний аналіз передумов та обґрунтувань науки</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 12: Картина світу -->
+    <section id="slide-11" class="slide-section bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <h2 class="slide-title text-center mb-5">
+                        <i class="bi bi-globe text-info"></i> Картина світу за Д. Холтоном
+                    </h2>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Три типи картин світу:</h5>
+                            <div class="row g-4 mt-3">
+                                <div class="col-md-4">
+                                    <div class="border rounded p-3 h-100">
+                                        <h6 class="text-primary"><i class="bi bi-stars"></i> Модерністська</h6>
+                                        <p class="small">Раціональність, об'єктивність, детермінізм, механіцизм</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="border rounded p-3 h-100">
+                                        <h6 class="text-success"><i class="bi bi-tree"></i> Альтернативна</h6>
+                                        <p class="small">Холізм, екологічність, невизначеність, системність</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="border rounded p-3 h-100">
+                                        <h6 class="text-warning"><i class="bi bi-person"></i> Людиновимірна</h6>
+                                        <p class="small">Інтеграція обох підходів з урахуванням людського фактора</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="agronomy-example mt-4">
+                        <h5><i class="bi bi-quote"></i> М. Полані:</h5>
+                        <p class="mb-0">"Будь-яка спроба повністю виключити людську перспективу з нашої картини світу неминуче веде до нісенітниці"</p>
+                        <p class="mt-2 small">У агрономії це означає, що наукові дослідження не можуть ігнорувати людський досвід та практику землеробів.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 13: Висновки та література -->
+    <section id="slide-12" class="slide-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <h2 class="slide-title text-center mb-5">
+                        <i class="bi bi-check-circle text-success"></i> Висновки
+                    </h2>
+                    <div class="row g-4 mb-5">
+                        <div class="col-md-6">
+                            <div class="card border-success">
+                                <div class="card-body">
+                                    <h5 class="card-title text-success">Ключові ідеї:</h5>
+                                    <ul>
+                                        <li>Філософія та наука мають спільні риси та відмінності</li>
+                                        <li>Наука займає важливе місце в системі культури</li>
+                                        <li>Філософія науки досліджує природу та методологію науки</li>
+                                        <li>Картина світу інтегрує різні типи знань</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-primary">
+                                <div class="card-body">
+                                    <h5 class="card-title text-primary">Література:</h5>
+                                    <p class="small">6, 17, 18, 21, 22, 24, 29</p>
+                                    <h6 class="mt-3">Першоджерела:</h6>
+                                    <p class="small">3, 7, 10, 13, 19, 23</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <p class="lead">Дякуємо за увагу!</p>
+                        <p><i class="bi bi-envelope"></i> Питання та обговорення</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Smooth scroll and navigation dots
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide-section');
+            const dots = document.querySelectorAll('.nav-dot');
+            
+            // Update active dot on scroll
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.5
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const slideId = entry.target.id;
+                        const slideIndex = parseInt(slideId.split('-')[1]);
+                        
+                        dots.forEach((dot, index) => {
+                            if (index === slideIndex) {
+                                dot.classList.add('active');
+                            } else {
+                                dot.classList.remove('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+            
+            slides.forEach(slide => observer.observe(slide));
+            
+            // Click on dot to scroll to slide
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', function() {
+                    const targetSlide = document.getElementById(`slide-${index}`);
+                    if (targetSlide) {
+                        targetSlide.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 6: Професійна етика та її основні принципи</title>
+    
+    <!-- Google Fonts - Bauhaus style fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FFFFFF;
+            color: #000000;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Bauhaus primary colors */
+        :root {
+            --bauhaus-red: #FF0000;
+            --bauhaus-blue: #0000FF;
+            --bauhaus-yellow: #FFFF00;
+            --bauhaus-black: #000000;
+            --bauhaus-white: #FFFFFF;
+        }
+        
+        /* Slide container */
+        .slide {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            scroll-snap-align: start;
+            position: relative;
+            padding: 80px 60px;
+            background: var(--bauhaus-white);
+        }
+        
+        /* Geometric background elements */
+        .geometric-bg {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .circle {
+            border-radius: 50%;
+            border: 4px solid var(--bauhaus-black);
+        }
+        
+        .square {
+            border: 4px solid var(--bauhaus-black);
+        }
+        
+        .triangle {
+            width: 0;
+            height: 0;
+            border-style: solid;
+        }
+        
+        /* Content container */
+        .content {
+            max-width: 1200px;
+            width: 100%;
+            z-index: 1;
+            position: relative;
+        }
+        
+        /* Title slide */
+        .title-slide {
+            background: var(--bauhaus-white);
+        }
+        
+        .main-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            line-height: 0.9;
+            color: var(--bauhaus-black);
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .title-accent {
+            display: inline-block;
+            background: var(--bauhaus-yellow);
+            padding: 0 20px;
+            transform: rotate(-2deg);
+        }
+        
+        .title-red {
+            color: var(--bauhaus-red);
+        }
+        
+        .title-blue {
+            color: var(--bauhaus-blue);
+        }
+        
+        .subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--bauhaus-black);
+            margin-top: 30px;
+        }
+        
+        /* Section titles */
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            color: var(--bauhaus-black);
+            margin-bottom: 60px;
+            line-height: 1.1;
+        }
+        
+        .section-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(8rem, 15vw, 15rem);
+            font-weight: 900;
+            color: var(--bauhaus-yellow);
+            position: absolute;
+            top: -40px;
+            left: -60px;
+            z-index: -1;
+            opacity: 0.3;
+            line-height: 1;
+        }
+        
+        /* Bauhaus grid system */
+        .bauhaus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin: 60px 0;
+        }
+        
+        /* Card components */
+        .bauhaus-card {
+            background: var(--bauhaus-white);
+            border: 4px solid var(--bauhaus-black);
+            padding: 40px;
+            position: relative;
+            transition: transform 0.3s;
+        }
+        
+        .bauhaus-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 8px 8px 0 var(--bauhaus-black);
+        }
+        
+        .bauhaus-card.red {
+            border-color: var(--bauhaus-red);
+        }
+        
+        .bauhaus-card.blue {
+            border-color: var(--bauhaus-blue);
+        }
+        
+        .bauhaus-card.yellow {
+            border-color: var(--bauhaus-yellow);
+            background: var(--bauhaus-yellow);
+        }
+        
+        .card-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 20px;
+            color: var(--bauhaus-black);
+        }
+        
+        .card-content {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            line-height: 1.8;
+            color: var(--bauhaus-black);
+        }
+        
+        /* List style */
+        .bauhaus-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .bauhaus-list li {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            line-height: 2;
+            padding: 15px 0;
+            padding-left: 50px;
+            position: relative;
+            color: var(--bauhaus-black);
+        }
+        
+        .bauhaus-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            background: var(--bauhaus-red);
+            border: 3px solid var(--bauhaus-black);
+        }
+        
+        /* Timeline for historical development */
+        .timeline {
+            position: relative;
+            margin: 60px 0;
+            padding-left: 60px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--bauhaus-black);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 60px;
+            padding-left: 40px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -50px;
+            top: 10px;
+            width: 20px;
+            height: 20px;
+            background: var(--bauhaus-blue);
+            border: 4px solid var(--bauhaus-black);
+            border-radius: 50%;
+        }
+        
+        .timeline-year {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 700;
+            color: var(--bauhaus-red);
+            margin-bottom: 10px;
+        }
+        
+        .timeline-content {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            line-height: 1.8;
+            color: var(--bauhaus-black);
+        }
+        
+        /* Principles grid */
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .principle-box {
+            background: var(--bauhaus-white);
+            border: 4px solid var(--bauhaus-black);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .principle-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--bauhaus-yellow);
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+        
+        .principle-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 15px;
+            color: var(--bauhaus-black);
+        }
+        
+        .principle-text {
+            font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+            line-height: 1.6;
+            color: var(--bauhaus-black);
+        }
+        
+        /* Codex cards */
+        .codex-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin: 40px 0;
+        }
+        
+        .codex-card {
+            background: var(--bauhaus-white);
+            border: 4px solid var(--bauhaus-black);
+            padding: 40px;
+            position: relative;
+        }
+        
+        .codex-card::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 60px;
+            height: 60px;
+            background: var(--bauhaus-red);
+            border: 4px solid var(--bauhaus-black);
+        }
+        
+        /* Case study boxes */
+        .case-box {
+            background: var(--bauhaus-white);
+            border-left: 8px solid var(--bauhaus-blue);
+            border-right: 8px solid var(--bauhaus-blue);
+            border-top: 4px solid var(--bauhaus-black);
+            border-bottom: 4px solid var(--bauhaus-black);
+            padding: 40px;
+            margin: 30px 0;
+        }
+        
+        .case-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--bauhaus-blue);
+            margin-bottom: 20px;
+        }
+        
+        .case-content {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            line-height: 1.8;
+            color: var(--bauhaus-black);
+        }
+        
+        /* Navigation */
+        .nav-dots {
+            position: fixed;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .nav-dot {
+            width: 16px;
+            height: 16px;
+            border: 3px solid var(--bauhaus-black);
+            background: var(--bauhaus-white);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .nav-dot.active {
+            background: var(--bauhaus-red);
+        }
+        
+        .nav-dot:hover {
+            background: var(--bauhaus-yellow);
+            transform: scale(1.2);
+        }
+        
+        /* Slide counter */
+        .slide-counter {
+            position: fixed;
+            bottom: 40px;
+            left: 40px;
+            z-index: 1000;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--bauhaus-black);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        
+        /* Divider lines */
+        .divider {
+            height: 4px;
+            background: var(--bauhaus-black);
+            margin: 40px 0;
+        }
+        
+        .divider.red {
+            background: var(--bauhaus-red);
+        }
+        
+        .divider.blue {
+            background: var(--bauhaus-blue);
+        }
+        
+        .divider.yellow {
+            background: var(--bauhaus-yellow);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 60px 30px;
+            }
+            
+            .bauhaus-grid,
+            .principles-grid,
+            .codex-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline {
+                padding-left: 40px;
+            }
+            
+            .nav-dots {
+                right: 20px;
+            }
+            
+            .slide-counter {
+                bottom: 20px;
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Dots -->
+    <div class="nav-dots" id="nav-dots"></div>
+    
+    <!-- Slide Counter -->
+    <div class="slide-counter">
+        <span id="current-slide">01</span> / <span id="total-slides">08</span>
+    </div>
+    
+    <!-- Slide 1: Title -->
+    <section class="slide title-slide" id="slide-1">
+        <div class="geometric-bg circle" style="width: 200px; height: 200px; background: var(--bauhaus-yellow); top: 10%; right: 10%;"></div>
+        <div class="geometric-bg square" style="width: 150px; height: 150px; background: var(--bauhaus-red); bottom: 15%; left: 5%;"></div>
+        <div class="geometric-bg triangle" style="border-left: 100px solid transparent; border-right: 100px solid transparent; border-bottom: 173px solid var(--bauhaus-blue); top: 20%; left: 15%;"></div>
+        
+        <div class="content">
+            <h1 class="main-title">
+                <span class="title-red">Професійна</span><br>
+                <span class="title-accent">етика</span><br>
+                <span class="title-blue">та її основні</span><br>
+                принципи
+            </h1>
+            <p class="subtitle">Функціональність. Відповідальність. Етика.</p>
+        </div>
+    </section>
+    
+    <!-- Slide 2: Професійна етика та її історичний розвиток -->
+    <section class="slide" id="slide-2">
+        <div class="content">
+            <div class="section-number">02</div>
+            <h2 class="section-title">Професійна етика:<br>історичний розвиток</h2>
+            
+            <div class="bauhaus-card">
+                <h3 class="card-title">Що таке професійна етика?</h3>
+                <p class="card-content">
+                    Професійна етика — це система моральних принципів, норм та правил поведінки, що регулюють професійну діяльність та взаємодію представників певної професії. Вона визначає моральні стандарти та відповідальність професіоналів перед суспільством, клієнтами та колегами.
+                </p>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">Античність</div>
+                    <div class="timeline-content">
+                        Перші етичні кодекси виникли у медицині (клятва Гіппократа) та юриспруденції. Вже тоді формувалися принципи професійної відповідальності та обов'язків перед суспільством.
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">Середньовіччя</div>
+                    <div class="timeline-content">
+                        Розвиток цехів та гільдій привів до формування корпоративних етичних норм. Професійна етика стала частиною корпоративної культури та традицій.
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">Новий час</div>
+                    <div class="timeline-content">
+                        Професійна етика почала розвиватися як окрема галузь прикладної етики. З'явилися перші професійні асоціації з власними етичними кодексами.
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">Сучасність</div>
+                    <div class="timeline-content">
+                        Професійна етика стала невід'ємною частиною освіти та практики в усіх сферах діяльності. Розвиваються міжнародні стандарти та принципи професійної етики.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 3: Основні принципи професійної етики -->
+    <section class="slide" id="slide-3">
+        <div class="geometric-bg circle" style="width: 120px; height: 120px; background: var(--bauhaus-red); top: 5%; right: 8%;"></div>
+        <div class="geometric-bg square" style="width: 100px; height: 100px; background: var(--bauhaus-blue); bottom: 10%; left: 10%;"></div>
+        
+        <div class="content">
+            <div class="section-number">03</div>
+            <h2 class="section-title">Основні принципи<br>професійної етики</h2>
+            
+            <div class="principles-grid">
+                <div class="principle-box">
+                    <div class="principle-number">01</div>
+                    <h4 class="principle-title">Честність</h4>
+                    <p class="principle-text">Дотримання правдивості, прозорості та відкритості у професійній діяльності</p>
+                </div>
+                
+                <div class="principle-box">
+                    <div class="principle-number">02</div>
+                    <h4 class="principle-title">Компетентність</h4>
+                    <p class="principle-text">Постійне підвищення професійного рівня та дотримання стандартів якості</p>
+                </div>
+                
+                <div class="principle-box">
+                    <div class="principle-number">03</div>
+                    <h4 class="principle-title">Відповідальність</h4>
+                    <p class="principle-text">Готовність відповідати за результати своєї професійної діяльності</p>
+                </div>
+                
+                <div class="principle-box">
+                    <div class="principle-number">04</div>
+                    <h4 class="principle-title">Повага</h4>
+                    <p class="principle-text">Повага до клієнтів, колег та суспільства, дотримання прав та інтересів</p>
+                </div>
+                
+                <div class="principle-box">
+                    <div class="principle-number">05</div>
+                    <h4 class="principle-title">Конфіденційність</h4>
+                    <p class="principle-text">Збереження таємниці інформації, отриманої в процесі професійної діяльності</p>
+                </div>
+                
+                <div class="principle-box">
+                    <div class="principle-number">06</div>
+                    <h4 class="principle-title">Справедливість</h4>
+                    <p class="principle-text">Об'єктивне та неупереджене ставлення до всіх сторін професійної взаємодії</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 4: Етичні кодекси -->
+    <section class="slide" id="slide-4">
+        <div class="content">
+            <div class="section-number">04</div>
+            <h2 class="section-title">Етичні кодекси<br>як основа</h2>
+            
+            <div class="bauhaus-card">
+                <h3 class="card-title">Що таке етичний кодекс?</h3>
+                <p class="card-content">
+                    Етичний кодекс — це документ, що містить систему моральних принципів, норм та правил поведінки, обов'язкових для дотримання представниками певної професії. Він служить основою для формування професійної культури та підтримки репутації професії.
+                </p>
+            </div>
+            
+            <div class="divider red"></div>
+            
+            <div class="codex-grid">
+                <div class="codex-card">
+                    <h4 class="card-title">Функції етичних кодексів</h4>
+                    <ul class="bauhaus-list">
+                        <li>Регулювання професійної поведінки</li>
+                        <li>Захист інтересів клієнтів та суспільства</li>
+                        <li>Підтримка професійної репутації</li>
+                        <li>Формування корпоративної культури</li>
+                    </ul>
+                </div>
+                
+                <div class="codex-card">
+                    <h4 class="card-title">Особливості етичних кодексів</h4>
+                    <ul class="bauhaus-list">
+                        <li>Добровільне дотримання</li>
+                        <li>Моральна санкція за порушення</li>
+                        <li>Адаптація до змін у професії</li>
+                        <li>Відображення специфіки професії</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 5: Особливості професійної етики -->
+    <section class="slide" id="slide-5">
+        <div class="geometric-bg triangle" style="border-left: 80px solid transparent; border-right: 80px solid transparent; border-bottom: 139px solid var(--bauhaus-yellow); top: 15%; right: 5%;"></div>
+        
+        <div class="content">
+            <div class="section-number">05</div>
+            <h2 class="section-title">Особливості та роль<br>професійної етики</h2>
+            
+            <div class="bauhaus-grid">
+                <div class="bauhaus-card red">
+                    <h4 class="card-title">У медицині</h4>
+                    <p class="card-content">
+                        Акцент на принципі "не нашкоди", конфіденційність пацієнтів, інформована згода, етичні аспекти експериментів та досліджень.
+                    </p>
+                </div>
+                
+                <div class="bauhaus-card blue">
+                    <h4 class="card-title">У юриспруденції</h4>
+                    <p class="card-content">
+                        Незалежність, об'єктивність, конфіденційність, захист інтересів клієнтів, дотримання законності та справедливості.
+                    </p>
+                </div>
+                
+                <div class="bauhaus-card yellow">
+                    <h4 class="card-title">У економіці</h4>
+                    <p class="card-content">
+                        Прозорість, чесність у фінансових операціях, соціальна відповідальність бізнесу, захист споживачів, етичне інвестування.
+                    </p>
+                </div>
+                
+                <div class="bauhaus-card">
+                    <h4 class="card-title">У науці</h4>
+                    <p class="card-content">
+                        Честність у дослідженнях, відкритість результатів, відповідальність за наслідки, дотримання авторських прав, етика експериментів.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="divider blue"></div>
+            
+            <div class="bauhaus-card">
+                <h3 class="card-title">Роль професійної етики у сучасному суспільстві</h3>
+                <ul class="bauhaus-list">
+                    <li>Забезпечення якості професійних послуг</li>
+                    <li>Підтримка довіри між професіоналами та суспільством</li>
+                    <li>Захист прав та інтересів клієнтів</li>
+                    <li>Формування професійної ідентичності</li>
+                    <li>Попередження конфліктів інтересів</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 6: Кейси з агрономічної практики - 1 -->
+    <section class="slide" id="slide-6">
+        <div class="content">
+            <div class="section-number">06</div>
+            <h2 class="section-title">Кейси з<br>агрономічної практики</h2>
+            
+            <div class="case-box">
+                <h4 class="case-title">Кейс 1: Економічна дилема</h4>
+                <p class="case-content">
+                    <strong>Ситуація:</strong> Агроном отримав пропозицію від великої агрохімічної компанії використовувати їхні продукти на полях фермерського господарства. Компанія пропонує значну знижку та бонусні винагороди за використання їхніх послуг. Однак агроном знає, що існують більш екологічно чисті альтернативи, які коштують дорожче, але менш шкідливі для ґрунту та навколишнього середовища.
+                </p>
+                <p class="case-content" style="margin-top: 20px;">
+                    <strong>Етична дилема:</strong> Як збалансувати економічні інтереси господарства, екологічну відповідальність та професійну чесність? Чи має агроном право приймати рішення, що можуть завдати довгострокової шкоди навколишньому середовищу заради короткострокових економічних вигод?
+                </p>
+            </div>
+            
+            <div class="case-box">
+                <h4 class="case-title">Кейс 2: Екологічна дилема</h4>
+                <p class="case-content">
+                    <strong>Ситуація:</strong> Під час проведення досліджень агроном виявив, що певний сорт сільськогосподарської культури має високу врожайність, але потребує інтенсивного використання добрив та пестицидів, що може призвести до забруднення ґрунтових вод та деградації ґрунту. Альтернативний сорт має нижчу врожайність, але є більш екологічно стійким.
+                </p>
+                <p class="case-content" style="margin-top: 20px;">
+                    <strong>Етична дилема:</strong> Як зважити між продуктивністю та екологічною стійкістю? Яка відповідальність агронома перед майбутніми поколіннями за стан навколишнього середовища?
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 7: Кейси з агрономічної практики - 2 -->
+    <section class="slide" id="slide-7">
+        <div class="geometric-bg circle" style="width: 150px; height: 150px; background: var(--bauhaus-red); bottom: 8%; left: 8%;"></div>
+        
+        <div class="content">
+            <div class="case-box">
+                <h4 class="case-title">Кейс 3: Моральна дилема</h4>
+                <p class="case-content">
+                    <strong>Ситуація:</strong> Агроном працює над дослідженням генетично модифікованих організмів (ГМО) для підвищення врожайності та стійкості до шкідників. Дослідження показують значні переваги для вирішення проблеми голоду в регіонах з нестабільним кліматом. Однак існують суперечливі думки щодо безпеки ГМО для здоров'я людини та екології.
+                </p>
+                <p class="case-content" style="margin-top: 20px;">
+                    <strong>Етична дилема:</strong> Чи має агроном продовжувати дослідження, незважаючи на суперечливість даних про безпеку? Як збалансувати потенційні переваги для вирішення глобальних проблем з можливими ризиками? Яка роль агронома в інформуванні суспільства про результати досліджень?
+                </p>
+            </div>
+            
+            <div class="divider yellow"></div>
+            
+            <div class="bauhaus-card">
+                <h3 class="card-title">Аналіз кейсів</h3>
+                <p class="card-content">
+                    Всі три кейси демонструють складність етичних рішень у професійній діяльності агронома. Вони вимагають збалансування між різними інтересами: економічними, екологічними та моральними. Професійна етика допомагає агроному приймати обґрунтовані рішення, враховуючи не лише короткострокові, але й довгострокові наслідки своїх дій.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 8: Висновки -->
+    <section class="slide title-slide" id="slide-8">
+        <div class="geometric-bg square" style="width: 180px; height: 180px; background: var(--bauhaus-yellow); top: 12%; right: 12%;"></div>
+        <div class="geometric-bg circle" style="width: 140px; height: 140px; background: var(--bauhaus-blue); bottom: 18%; left: 10%;"></div>
+        <div class="geometric-bg triangle" style="border-left: 90px solid transparent; border-right: 90px solid transparent; border-bottom: 156px solid var(--bauhaus-red); top: 25%; left: 8%;"></div>
+        
+        <div class="content">
+            <h1 class="main-title">
+                <span class="title-blue">Професійна</span><br>
+                <span class="title-red">етика</span><br>
+                <span class="title-accent">— основа</span><br>
+                відповідальної<br>
+                професійної діяльності
+            </h1>
+            
+            <div class="bauhaus-card" style="margin-top: 60px; max-width: 900px; margin-left: auto; margin-right: auto;">
+                <p class="card-content" style="text-align: center; font-size: clamp(1.2rem, 2vw, 1.6rem);">
+                    Професійна етика забезпечує якість, довіру та відповідальність у професійній діяльності. Вона формує основу для прийняття етичних рішень та підтримки професійної репутації.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+        
+        document.getElementById('total-slides').textContent = String(totalSlides).padStart(2, '0');
+        
+        // Create navigation dots
+        const navDots = document.getElementById('nav-dots');
+        slides.forEach((slide, index) => {
+            const dot = document.createElement('div');
+            dot.className = 'nav-dot';
+            if (index === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => {
+                slide.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            navDots.appendChild(dot);
+        });
+        
+        // Update slide counter and active dot
+        function updateSlideIndicator() {
+            const scrollPosition = window.scrollY + window.innerHeight / 2;
+            slides.forEach((slide, index) => {
+                const slideTop = slide.offsetTop;
+                const slideBottom = slideTop + slide.offsetHeight;
+                if (scrollPosition >= slideTop && scrollPosition < slideBottom) {
+                    currentSlide = index;
+                    document.getElementById('current-slide').textContent = String(index + 1).padStart(2, '0');
+                    
+                    // Update active dot
+                    document.querySelectorAll('.nav-dot').forEach((dot, dotIndex) => {
+                        if (dotIndex === index) {
+                            dot.classList.add('active');
+                        } else {
+                            dot.classList.remove('active');
+                        }
+                    });
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', updateSlideIndicator);
+        updateSlideIndicator();
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+                e.preventDefault();
+                if (currentSlide < totalSlides - 1) {
+                    slides[currentSlide + 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+                e.preventDefault();
+                if (currentSlide > 0) {
+                    slides[currentSlide - 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+        
+        // Touch/swipe support
+        let touchStartY = 0;
+        let touchEndY = 0;
+        
+        document.addEventListener('touchstart', (e) => {
+            touchStartY = e.changedTouches[0].screenY;
+        });
+        
+        document.addEventListener('touchend', (e) => {
+            touchEndY = e.changedTouches[0].screenY;
+            handleSwipe();
+        });
+        
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartY - touchEndY;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0 && currentSlide < totalSlides - 1) {
+                    slides[currentSlide + 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else if (diff < 0 && currentSlide > 0) {
+                    slides[currentSlide - 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        }
+    </script>
+</body>
+</html>

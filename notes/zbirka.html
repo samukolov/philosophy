@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Збірка конспектів першоджерел</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Schoolbell&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Kalam', cursive;
+            background: #f0f0f0;
+            color: #333;
+            line-height: 1.8;
+        }
+        
+        /* Notebook style */
+        .notebook {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fffef7;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        /* Page style */
+        .page {
+            min-height: 100vh;
+            padding: 60px 80px 60px 100px;
+            position: relative;
+            background: #fffef7;
+            page-break-after: always;
+        }
+        
+        /* Diagonal lines (notebook lines) */
+        .page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 29px,
+                    #d0e8f2 29px,
+                    #d0e8f2 30px
+                ),
+                repeating-linear-gradient(
+                    135deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(200, 220, 240, 0.3) 2px,
+                    rgba(200, 220, 240, 0.3) 3px
+                );
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* Left margin line */
+        .page::after {
+            content: '';
+            position: absolute;
+            left: 70px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #ff6b6b;
+            z-index: 1;
+        }
+        
+        /* Content */
+        .page-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+        }
+        
+        /* Table of contents page */
+        .toc-page {
+            background: #fffef7;
+        }
+        
+        .toc-page .page-content {
+            max-width: 100%;
+        }
+        
+        .toc-title {
+            font-family: 'Schoolbell', cursive;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2c3e50;
+            text-decoration: underline;
+            text-decoration-color: #ff6b6b;
+        }
+        
+        .toc-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .toc-list li {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .toc-list a {
+            color: #2c3e50;
+            text-decoration: none;
+            border-bottom: 1px dotted #999;
+            transition: color 0.3s;
+        }
+        
+        .toc-list a:hover {
+            color: #ff6b6b;
+        }
+        
+        .toc-page-number {
+            position: absolute;
+            bottom: 30px;
+            right: 50px;
+            font-size: 0.9rem;
+            color: #999;
+        }
+        
+        /* Note page */
+        .note-page {
+            position: relative;
+        }
+        
+        .note-title {
+            font-family: 'Schoolbell', cursive;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            border-bottom: 2px solid #ff6b6b;
+            padding-bottom: 10px;
+        }
+        
+        .note-author {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .note-number {
+            position: absolute;
+            top: 20px;
+            right: 50px;
+            font-size: 0.9rem;
+            color: #999;
+            font-weight: bold;
+        }
+        
+        .note-content h2 {
+            font-family: 'Schoolbell', cursive;
+            font-size: 1.6rem;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            text-decoration: underline;
+            text-decoration-color: #4ecdc4;
+        }
+        
+        .note-content h3 {
+            font-size: 1.3rem;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .note-content p {
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .note-content ul, .note-content ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        .note-content li {
+            margin-bottom: 8px;
+        }
+        
+        .note-content strong {
+            color: #2c3e50;
+            font-weight: 700;
+        }
+        
+        /* Highlighted sections */
+        .key-point {
+            background: rgba(255, 235, 59, 0.3);
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .reflection-note {
+            background: rgba(255, 193, 7, 0.2);
+            border-left: 3px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+            font-style: italic;
+        }
+        
+        .connection-note {
+            background: rgba(76, 175, 80, 0.2);
+            border-left: 3px solid #4caf50;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        /* Page number */
+        .page-number {
+            position: absolute;
+            bottom: 30px;
+            right: 50px;
+            font-size: 0.9rem;
+            color: #999;
+        }
+        
+        /* Navigation */
+        .nav-buttons {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            display: flex;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 25px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .nav-btn {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Kalam', cursive;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        /* Index page */
+        .index-page {
+            background: #fffef7;
+        }
+        
+        .index-title {
+            font-family: 'Schoolbell', cursive;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+            text-decoration: underline;
+            text-decoration-color: #ff6b6b;
+        }
+        
+        .index-columns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            column-gap: 40px;
+        }
+        
+        .index-column {
+            font-size: 0.95rem;
+        }
+        
+        .index-column h3 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+        
+        .index-item {
+            margin-bottom: 8px;
+            padding-left: 10px;
+        }
+        
+        .index-item a {
+            color: #2c3e50;
+            text-decoration: none;
+            border-bottom: 1px dotted #999;
+        }
+        
+        .index-item a:hover {
+            color: #ff6b6b;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page {
+                padding: 40px 30px 40px 60px;
+            }
+            
+            .page::after {
+                left: 50px;
+            }
+            
+            .index-columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-buttons {
+                left: 20px;
+                right: 20px;
+                transform: none;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="notebook">
+        <!-- Table of Contents -->
+        <div class="page toc-page" id="toc">
+            <div class="page-content">
+                <h1 class="toc-title">Збірка конспектів<br>першоджерел</h1>
+                <p style="text-align: center; margin-bottom: 40px; font-size: 1.1rem; color: #666;">
+                    Філософія науки та професійна етика
+                </p>
+                
+                <h2 style="font-family: 'Schoolbell', cursive; font-size: 1.8rem; margin-bottom: 20px; color: #2c3e50;">Зміст</h2>
+                <ul class="toc-list">
+                    <li><a href="#page-1">1. Макс Вебер - Покликання науки</a></li>
+                    <li><a href="#page-2">2. Томас Кун - Структура наукових революцій</a></li>
+                    <li><a href="#page-3">3. Джеральд Холтон - Наука і антинаука</a></li>
+                    <li><a href="#page-4">4. Пол Феєрабенд - Наука в суспільстві</a></li>
+                    <li><a href="#page-5">5. Роберт Мертон - Наука, технологія і суспільство</a></li>
+                    <li><a href="#page-6">6. Володимир Вернадський - Ноосфера</a></li>
+                    <li><a href="#page-7">7. Ганс Йонас - Принцип відповідальності</a></li>
+                    <li><a href="#page-8">8. Альберт Швейцер - Культура і етика</a></li>
+                    <li><a href="#page-9">9. Павло Копнін - Гносеологічні та логічні основи науки</a></li>
+                    <li><a href="#index">Індекс ключових понять</a></li>
+                </ul>
+            </div>
+            <div class="toc-page-number">Сторінка 1</div>
+        </div>
+        
+        <!-- Page 1: Weber -->
+        <div class="page note-page" id="page-1">
+            <div class="note-number">Конспект 1</div>
+            <div class="page-content">
+                <h1 class="note-title">Покликання науки</h1>
+                <p class="note-author">Макс Вебер</p>
+                
+                <h2>Ключові ідеї</h2>
+                <p>
+                    <strong class="key-point">Наука як покликання</strong> — це не просто професія, а покликання, 
+                    що вимагає відданості та самовіддачі. Вчений повинен працювати заради самої науки, 
+                    а не для особистої вигоди.
+                </p>
+                
+                <p>
+                    <strong class="key-point">Ціннісна нейтральність</strong> — наука повинна бути вільною від 
+                    ціннісних суджень, об'єктивною та раціональною. Вчений може досліджувати факти, але не 
+                    може говорити, що "добре" або "погано".
+                </p>
+                
+                <p>
+                    <strong class="key-point">Розчарування світу</strong> — наука "розчаровує" світ, позбавляючи 
+                    його магії та таємниць через раціональне пояснення. Це процес раціоналізації світу.
+                </p>
+                
+                <h2>Основні положення</h2>
+                <p>
+                    Вебер розглядає науку як покликання (Beruf), що вимагає особливої відданості. Сучасна наука 
+                    вимагає глибокої спеціалізації та професіоналізму. Вчений не може бути універсалом.
+                </p>
+                
+                <div class="reflection-note">
+                    <strong>Рефлексія:</strong> Ідеї Вебера про ціннісну нейтральність особливо актуальні сьогодні, 
+                    коли наука все більше вплутується в політику та бізнес. Чи може наука бути повністю нейтральною?
+                </div>
+                
+                <div class="connection-note">
+                    <strong>Зв'язок з агрономією:</strong> У контексті агрономії принцип ціннісної нейтральності 
+                    ставить складні питання. Дослідження ГМО або пестицидів не можуть бути повністю нейтральними — 
+                    вони мають екологічні та соціальні наслідки. Агроном повинен враховувати не лише наукові дані, 
+                    але й етичні, екологічні та соціальні аспекти.
+                </div>
+            </div>
+            <div class="page-number">2</div>
+        </div>
+        
+        <!-- Page 2: Kuhn -->
+        <div class="page note-page" id="page-2">
+            <div class="note-number">Конспект 2</div>
+            <div class="page-content">
+                <h1 class="note-title">Структура наукових революцій</h1>
+                <p class="note-author">Томас Кун</p>
+                
+                <h2>Ключові ідеї</h2>
+                <p>
+                    <strong class="key-point">Парадигма</strong> — система уявлень, методів та принципів, що 
+                    визначає напрямок наукових досліджень. Парадигма встановлює, які питання важливі та які 
+                    методи прийнятні.
+                </p>
+                
+                <p>
+                    <strong class="key-point">Нормальна наука</strong> — період стабільного розвитку, коли 
+                    вчені працюють в межах існуючої парадигми, розв'язуючи "головоломки".
+                </p>
+                
+                <p>
+                    <strong class="key-point">Наукова революція</strong> — кардинальна зміна парадигми, що 
+                    призводить до переосмислення основ науки. Структура: Нормальна наука → Аномалії → Криза → 
+                    Революція → Нова парадигма.
+                </p>
+                
+                <h2>Основні положення</h2>
+                <p>
+                    Кун показує, що науковий прогрес не є лінійним кумулятивним процесом. Він включає періоди 
+                    стабільності (нормальна наука) та революційні зміни (зміна парадигм).
+                </p>
+                
+                <div class="reflection-note">
+                    <strong>Рефлексія:</strong> Концепція Кун допомагає зрозуміти, як розвивається наука. Вона 
+                    показує, що наукові революції — це не лише зміна теорій, але й зміна способів мислення.
+                </div>
+                
+                <div class="connection-note">
+                    <strong>Зв'язок з агрономією:</strong> В агрономії можна виділити різні парадигми: традиційне 
+                    сільське господарство, інтенсивне сільське господарство, органічне сільське господарство, 
+                    прецизійне сільське господарство. Сучасна агрономія переживає перехід до нової парадигми 
+                    стійкого розвитку.
+                </div>
+            </div>
+            <div class="page-number">3</div>
+        </div>
+        
+        <!-- Page 3: Holton -->
+        <div class="page note-page" id="page-3">
+            <div class="note-number">Конспект 3</div>
+            <div class="page-content">
+                <h1 class="note-title">Наука і антинаука</h1>
+                <p class="note-author">Джеральд Холтон</p>
+                
+                <h2>Ключові ідеї</h2>
+                <p>
+                    <strong class="key-point">Модерністська та альтернативна картини світу</strong> — Холтон 
+                    виділяє дві картини світу: модерністську (раціональність, технократія) та альтернативну 
+                    (голізм, екологічна свідомість).
+                </p>
+                
+                <p>
+                    <strong class="key-point">Антинаука</strong> — критичне ставлення до надмірної ролі науки, 
+                    що виникає як реакція на сцієнтизм та ігнорування гуманістичних цінностей.
+                </p>
+                
+                <p>
+                    <strong class="key-point">Ціннісний вимір науки</strong> — наука завжди пов'язана з цінностями. 
+                    Наукові дослідження визначаються не лише об'єктивними фактами, але й ціннісними орієнтаціями.
+                </p>
+                
+                <h2>Основні положення</h2>
+                <p>
+                    Холтон показує необхідність балансу між науковим прогресом та гуманістичними цінностями, 
+                    між технологічним розвитком та екологічною стійкістю.
+                </p>
+                
+                <div class="connection-note">
+                    <strong>Зв'язок з агрономією:</strong> В агрономії існує конфлікт між традиційними підходами 
+                    та сучасними науковими методами. Суперечки навколо ГМО, органічного сільського господарства 
+                    демонструють складність балансування між науковими даними та суспільними цінностями.
+                </div>
+            </div>
+            <div class="page-number">4</div>
+        </div>
+        
+        <!-- Page 4: Feyerabend -->
+        <div class="page note-page" id="page-4">
+            <div class="note-number">Конспект 4</div>
+            <div class="page-content">
+                <h1 class="note-title">Наука в суспільстві</h1>
+                <p class="note-author">Пол Феєрабенд</p>
+                
+                <h2>Ключові ідеї</h2>
+                <p>
+                    <strong class="key-point">Анархізм у методології</strong> — "Все дозволено" — немає універсальних 
+                    методологічних правил. Феєрабенд критикує жорсткі методологічні правила як обмежуючі наукову 
+                    творчість.
+                </p>
+                
+                <p>
+                    <strong class="key-point">Наука та міфологія</strong> — наука не є вищою за міфологію — це 
+                    різні способи пізнання, кожен з яких має свої переваги та обмеження.
+                </p>
+                
+                <p>
+                    <strong class="key-point">Плюралізм</strong> — необхідність плюралізму методів та підходів у 
+                    науці. Свобода та різноманітність сприяють науковому прогресу.
+                </p>
+                
+                <h2>Основні положення</h2>
+                <p>
+                    Феєрабенд захищає плюралізм методів, вважаючи, що наукові відкриття часто суперечать 
+                    встановленим правилам. Він показує, що наука не є монолітною системою.
+                </p>
+                
+                <div class="connection-note">
+                    <strong>Зв'язок з агрономією:</strong> В агрономії існує багато різних методів: традиційні, 
+                    органічні, інтенсивні, прецизійні. Плюралізм методів дозволяє вибирати найкращий підхід для 
+                    конкретної ситуації.
+                </div>
+            </div>
+            <div class="page-number">5</div>
+        </div>
+        
+        <!-- Page 5: Merton -->
+        <div class="page note-page" id="page-5">
+            <div class="note-number">Конспект 5</div>
+            <div class="page-content">
+                <h1 class="note-title">Наука, технологія і суспільство</h1>
+                <p class="note-author">Роберт Мертон</p>
+                
+                <h2>Ключові ідеї</h2>
+                <p>
+                    <strong class="key-point">Етос науки</strong> — система моральних норм та принципів наукової 
+                    діяльності. Включає чотири основні принципи:
+                </p>
+                <ul>
+                    <li><strong>Універсалізм</strong> — істина не залежить від особистих характеристик вченого</li>
+                    <li><strong>Комунізм</strong> — наукові знання є спільним надбанням</li>
+                    <li><strong>Безкорисливість</strong> — наука заради знання, а не особистої вигоди</li>
+                    <li><strong>Організований скептицизм</strong> — критична перевірка результатів</li>
+                </ul>
+                
+                <h2>Основні положення</h2>
+                <p>
+                    Мертон показує, що тоталітарні режими суперечать принципам етосу науки, особливо універсалізму 
+                    та організованому скептицизму.
+                </p>
+                
+                <div class="connection-note">
+                    <strong>Зв'язок з агрономією:</strong> Принципи етосу науки важливі для агрономів: об'єктивність 
+                    досліджень, відкритість результатів, безкорисливість, критичне ставлення до власних результатів. 
+                    Особливо важливий принцип безкорисливості, коли агрономи працюють з комерційними компаніями.
+                </div>
+            </div>
+            <div class="page-number">6</div>
+        </div>
+        
+        <!-- Page 6: Vernadsky -->
+        <div class="page note-page" id="page-6">
+            <div class="note-number">Конспект 6</div>
+            <div class="page-content">
+                <h1 class="note-title">Ноосфера</h1>
+                <p class="note-author">Володимир Вернадський</p>
+                
+                <h2>Ключові ідеї</h2>
+                <p>
+                    <strong class="key-point">Ноосфера</strong> — сфера розуму, де людська діяльність стає 
+                    визначальним фактором розвитку. Виникає як результат еволюції біосфери під впливом 
+                    людської діяльності.
+                </p>
+                
+                <p>
+                    <strong class="key-point">Еволюція:</strong> Геосфера → Біосфера → Ноосфера. Перехід до 
+                    ноосфери означає, що людство стає геологічною силою, здатною змінювати планету.
+                </p>
+                
+                <p>
+                    <strong class="key-point">Відповідальність</strong> — перехід до ноосфери накладає на людство 
+                    величезну відповідальність за стан планети та майбутні покоління.
+                </p>
+                
+                <h2>Основні положення</h2>
+                <p>
+                    У ноосфері наука та розум стають основними факторами розвитку. Наукове знання дозволяє 
+                    людству свідомо керувати процесами на планеті.
+                </p>
+                
+                <div class="connection-note">
+                    <strong>Зв'язок з агрономією:</strong> Агрономія є ключовою галуззю в формуванні ноосфери. 
+                    Агрономи безпосередньо впливають на біосферу через управління сільськогосподарськими системами. 
+                    Відповідальне ставлення до землі, збереження біорізноманіття, екологічно стійкі практики — це 
+                    шлях до гармонійної ноосфери.
+                </div>
+            </div>
+            <div class="page-number">7</div>
+        </div>
+        
+        <!-- Page 7: Jonas -->
+        <div class="page note-page" id="page-7">
+            <div class="note-number">Конспект 7</div>
+            <div class="page-content">
+                <h1 class="note-title">Принцип відповідальності</h1>
+                <p class="note-author">Ганс Йонас</p>
+                
+                <h2>Ключові ідеї</h2>
+                <p>
+                    <strong class="key-point">Етика відповідальності</strong> — нова етика для технологічної ери, 
+                    що враховує довгострокові наслідки дій та відповідальність перед майбутніми поколіннями.
+                </p>
+                
+                <p>
+                    <strong class="key-point">Принцип передобережності</strong> — якщо наслідки дій невідомі або 
+                    можуть бути катастрофічними, краще утриматися від цих дій.
+                </p>
+                
+                <p>
+                    <strong class="key-point">Відповідальність за майбутнє</strong> — традиційна етика зосереджена 
+                    на теперішньому. Етика відповідальності розширює горизонт до майбутнього.
+                </p>
+                
+                <h2>Основні положення</h2>
+                <p>
+                    Сучасні технології мають такий масштаб впливу, що традиційні етичні принципи недостатні. 
+                    Потрібна нова етика, що враховує глобальні та довгострокові наслідки.
+                </p>
+                
+                <div class="connection-note">
+                    <strong>Зв'язок з агрономією:</strong> Принцип відповідальності безпосередньо стосується агрономії. 
+                    Агрономи приймають рішення, що впливають на ґрунт, воду, біорізноманіття на десятиліття вперед. 
+                    Принцип передобережності важливий при використанні нових технологій, ГМО, хімічних речовин. 
+                    Агроном несе відповідальність не лише за поточний урожай, але й за збереження родючості ґрунту 
+                    для майбутніх поколінь.
+                </div>
+            </div>
+            <div class="page-number">8</div>
+        </div>
+        
+        <!-- Page 8: Schweitzer -->
+        <div class="page note-page" id="page-8">
+            <div class="note-number">Конспект 8</div>
+            <div class="page-content">
+                <h1 class="note-title">Культура і етика</h1>
+                <p class="note-author">Альберт Швейцер</p>
+                
+                <h2>Ключові ідеї</h2>
+                <p>
+                    <strong class="key-point">Повага до життя</strong> — фундаментальний етичний принцип. Це не 
+                    лише повага до людського життя, але до всього живого — тварин, рослин, екосистем.
+                </p>
+                
+                <p>
+                    <strong class="key-point">Етика як основа культури</strong> — справжня культура та цивілізація 
+                    можуть існувати лише на основі етики. Без етики технологічний прогрес стає руйнівним.
+                </p>
+                
+                <p>
+                    <strong class="key-point">Універсальність етики</strong> — етичні принципи мають бути 
+                    універсальними та застосовуватися не лише до людей, але й до всього живого.
+                </p>
+                
+                <h2>Основні положення</h2>
+                <p>
+                    Людина несе відповідальність за все живе на Землі. Це означає не лише не завдавати шкоди, 
+                    але й активно дбати про збереження життя.
+                </p>
+                
+                <div class="connection-note">
+                    <strong>Зв'язок з агрономією:</strong> Принцип поваги до життя безпосередньо стосується агрономії. 
+                    Агрономи працюють з живими системами — рослинами, ґрунтом, екосистемами. Повага до життя означає: 
+                    збереження біорізноманіття, повага до природних екосистем, етичне ставлення до тварин, збереження 
+                    родючості ґрунту, врахування впливу на все живе.
+                </div>
+            </div>
+            <div class="page-number">9</div>
+        </div>
+        
+        <!-- Page 9: Kopnin -->
+        <div class="page note-page" id="page-9">
+            <div class="note-number">Конспект 9</div>
+            <div class="page-content">
+                <h1 class="note-title">Гносеологічні та логічні основи науки</h1>
+                <p class="note-author">Павло Копнін</p>
+                
+                <h2>Ключові ідеї</h2>
+                <p>
+                    <strong class="key-point">Гносеологічні основи</strong> — теоретичні основи пізнання, можливості 
+                    та межі наукового пізнання, співвідношення суб'єкта та об'єкта пізнання.
+                </p>
+                
+                <p>
+                    <strong class="key-point">Логічні основи</strong> — структура наукового мислення, форми логічного 
+                    міркування, методологія наукового дослідження. Логіка забезпечує обґрунтованість та послідовність 
+                    наукових висновків.
+                </p>
+                
+                <p>
+                    <strong class="key-point">Діалектика пізнання</strong> — пізнання як діалектичний процес, де знання 
+                    розвиваються через протиріччя, перехід від якості до якості.
+                </p>
+                
+                <p>
+                    <strong class="key-point">Практика та теорія</strong> — взаємозв'язок практики та теорії. Практика є 
+                    джерелом пізнання, критерієм істини та метою пізнання.
+                </p>
+                
+                <h2>Основні положення</h2>
+                <p>
+                    Наукове знання має складну багаторівневу структуру: емпіричний та теоретичний рівні, їх 
+                    взаємозв'язок та взаємодію.
+                </p>
+                
+                <div class="connection-note">
+                    <strong>Зв'язок з агрономією:</strong> В агрономії гносеологічні та логічні основи проявляються у: 
+                    емпіричному рівні (спостереження, експерименти), теоретичному рівні (теорії, закони), практиці 
+                    (застосування знань), діалектиці (розвиток знань через вирішення протирічь). Розуміння цих основ 
+                    допомагає агроному краще організувати дослідження та застосовувати знання.
+                </div>
+            </div>
+            <div class="page-number">10</div>
+        </div>
+        
+        <!-- Index Page -->
+        <div class="page index-page" id="index">
+            <div class="page-content">
+                <h1 class="index-title">Індекс ключових понять</h1>
+                
+                <div class="index-columns">
+                    <div class="index-column">
+                        <h3>А-Г</h3>
+                        <div class="index-item"><a href="#page-4">Анархізм у методології</a></div>
+                        <div class="index-item"><a href="#page-3">Антинаука</a></div>
+                        <div class="index-item"><a href="#page-6">Біосфера</a></div>
+                        <div class="index-item"><a href="#page-5">Безкорисливість</a></div>
+                        <div class="index-item"><a href="#page-5">Етос науки</a></div>
+                        <div class="index-item"><a href="#page-9">Гносеологія</a></div>
+                    </div>
+                    
+                    <div class="index-column">
+                        <h3>Д-Н</h3>
+                        <div class="index-item"><a href="#page-9">Діалектика пізнання</a></div>
+                        <div class="index-item"><a href="#page-2">Криза</a></div>
+                        <div class="index-item"><a href="#page-9">Логічні основи</a></div>
+                        <div class="index-item"><a href="#page-2">Нормальна наука</a></div>
+                        <div class="index-item"><a href="#page-6">Ноосфера</a></div>
+                    </div>
+                    
+                    <div class="index-column">
+                        <h3>П-Я</h3>
+                        <div class="index-item"><a href="#page-2">Парадигма</a></div>
+                        <div class="index-item"><a href="#page-8">Повага до життя</a></div>
+                        <div class="index-item"><a href="#page-4">Плюралізм</a></div>
+                        <div class="index-item"><a href="#page-7">Принцип передобережності</a></div>
+                        <div class="index-item"><a href="#page-1">Розчарування світу</a></div>
+                        <div class="index-item"><a href="#page-1">Ціннісна нейтральність</a></div>
+                        <div class="index-item"><a href="#page-5">Універсалізм</a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="page-number">11</div>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="scrollToPrevious()">← Попередня</button>
+        <button class="nav-btn" onclick="scrollToNext()">Наступна →</button>
+    </div>
+    
+    <script>
+        const pages = document.querySelectorAll('.page');
+        let currentPageIndex = 0;
+        
+        function updateNavButtons() {
+            const prevBtn = document.querySelector('.nav-buttons').firstElementChild;
+            const nextBtn = document.querySelector('.nav-buttons').lastElementChild;
+            
+            prevBtn.disabled = currentPageIndex === 0;
+            nextBtn.disabled = currentPageIndex === pages.length - 1;
+        }
+        
+        function scrollToPage(index) {
+            if (index >= 0 && index < pages.length) {
+                pages[index].scrollIntoView({ behavior: 'smooth', block: 'start' });
+                currentPageIndex = index;
+                updateNavButtons();
+            }
+        }
+        
+        function scrollToNext() {
+            if (currentPageIndex < pages.length - 1) {
+                scrollToPage(currentPageIndex + 1);
+            }
+        }
+        
+        function scrollToPrevious() {
+            if (currentPageIndex > 0) {
+                scrollToPage(currentPageIndex - 1);
+            }
+        }
+        
+        // Update current page on scroll
+        function updateCurrentPage() {
+            const scrollPosition = window.scrollY + window.innerHeight / 2;
+            pages.forEach((page, index) => {
+                const pageTop = page.offsetTop;
+                const pageBottom = pageTop + page.offsetHeight;
+                if (scrollPosition >= pageTop && scrollPosition < pageBottom) {
+                    currentPageIndex = index;
+                    updateNavButtons();
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', updateCurrentPage);
+        updateNavButtons();
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+                e.preventDefault();
+                scrollToNext();
+            } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+                e.preventDefault();
+                scrollToPrevious();
+            }
+        });
+    </script>
+</body>
+</html>

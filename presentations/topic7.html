@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 7: Прикладні проблеми етики науки</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Roboto:wght@300;400;700;900&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        /* Dual color scheme */
+        :root {
+            --light-bg: #f8f9fa;
+            --light-text: #1a1a1a;
+            --light-accent: #4a90e2;
+            --dark-bg: #0a0a0a;
+            --dark-text: #ffffff;
+            --dark-accent: #e74c3c;
+            --gold: #ffd700;
+            --silver: #c0c0c0;
+        }
+        
+        /* Slide container */
+        .slide {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            scroll-snap-align: start;
+            position: relative;
+            padding: 80px 60px;
+            overflow: hidden;
+        }
+        
+        /* Light slide */
+        .slide-light {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: var(--light-text);
+        }
+        
+        /* Dark slide */
+        .slide-dark {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: var(--dark-text);
+        }
+        
+        /* Split slide - good vs evil */
+        .slide-split {
+            background: linear-gradient(90deg, #f8f9fa 0%, #f8f9fa 50%, #0a0a0a 50%, #0a0a0a 100%);
+            position: relative;
+        }
+        
+        .slide-split::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--gold) 0%, var(--silver) 50%, var(--silver) 100%);
+            z-index: 10;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+        
+        /* Content container */
+        .content {
+            max-width: 1400px;
+            width: 100%;
+            z-index: 1;
+            position: relative;
+        }
+        
+        /* Split content */
+        .split-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            height: 100%;
+            min-height: 80vh;
+        }
+        
+        .split-side {
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .split-light {
+            background: rgba(248, 249, 250, 0.95);
+            color: var(--light-text);
+        }
+        
+        .split-dark {
+            background: rgba(10, 10, 10, 0.95);
+            color: var(--dark-text);
+        }
+        
+        /* Title styles */
+        .main-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.1;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .title-light {
+            color: var(--light-text);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .title-dark {
+            color: var(--dark-text);
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+        }
+        
+        .title-split {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .title-good {
+            color: var(--light-text);
+            text-align: right;
+        }
+        
+        .title-evil {
+            color: var(--dark-text);
+            text-align: left;
+        }
+        
+        .title-vs {
+            font-size: clamp(2rem, 5vw, 4rem);
+            color: var(--gold);
+            font-weight: 900;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+        }
+        
+        .subtitle {
+            font-family: 'Roboto', sans-serif;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 300;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-top: 30px;
+        }
+        
+        /* Section titles */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            margin-bottom: 60px;
+            line-height: 1.2;
+        }
+        
+        .section-title-light {
+            color: var(--light-text);
+            border-bottom: 4px solid var(--light-accent);
+            padding-bottom: 20px;
+        }
+        
+        .section-title-dark {
+            color: var(--dark-text);
+            border-bottom: 4px solid var(--dark-accent);
+            padding-bottom: 20px;
+        }
+        
+        /* Cards */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border: 3px solid;
+            padding: 40px;
+            margin: 30px 0;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-light {
+            border-color: var(--light-accent);
+            color: var(--light-text);
+        }
+        
+        .card-dark {
+            background: rgba(20, 20, 20, 0.95);
+            border-color: var(--dark-accent);
+            color: var(--dark-text);
+        }
+        
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .card-title-light {
+            color: var(--light-accent);
+        }
+        
+        .card-title-dark {
+            color: var(--dark-accent);
+        }
+        
+        .card-content {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            line-height: 1.8;
+        }
+        
+        /* Comparison boxes */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 40px 0;
+        }
+        
+        .comparison-box {
+            padding: 40px;
+            border: 3px solid;
+            position: relative;
+        }
+        
+        .comparison-good {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: var(--light-accent);
+            color: var(--light-text);
+        }
+        
+        .comparison-evil {
+            background: rgba(20, 20, 20, 0.95);
+            border-color: var(--dark-accent);
+            color: var(--dark-text);
+        }
+        
+        .comparison-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .comparison-good .comparison-title {
+            color: var(--light-accent);
+        }
+        
+        .comparison-evil .comparison-title {
+            color: var(--dark-accent);
+        }
+        
+        /* List styles */
+        .concept-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .concept-list li {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            line-height: 2;
+            padding: 15px 0;
+            padding-left: 50px;
+            position: relative;
+        }
+        
+        .concept-list-light li {
+            color: var(--light-text);
+        }
+        
+        .concept-list-light li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 35px;
+            height: 35px;
+            background: var(--light-accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .concept-list-dark li {
+            color: var(--dark-text);
+        }
+        
+        .concept-list-dark li::before {
+            content: '✗';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 35px;
+            height: 35px;
+            background: var(--dark-accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        /* Problem boxes */
+        .problem-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 6px solid;
+            padding: 40px;
+            margin: 30px 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .problem-box-light {
+            border-color: var(--light-accent);
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--light-text);
+        }
+        
+        .problem-box-dark {
+            border-color: var(--dark-accent);
+            background: rgba(20, 20, 20, 0.95);
+            color: var(--dark-text);
+        }
+        
+        .problem-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        /* Navigation */
+        .nav-arrows {
+            position: fixed;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .nav-arrow {
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--gold);
+            background: rgba(0, 0, 0, 0.7);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            color: var(--gold);
+            font-size: 1.5rem;
+        }
+        
+        .nav-arrow:hover {
+            background: var(--gold);
+            color: #000;
+            transform: scale(1.1);
+        }
+        
+        /* Slide counter */
+        .slide-counter {
+            position: fixed;
+            bottom: 40px;
+            left: 40px;
+            z-index: 1000;
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+        }
+        
+        /* Decorative elements */
+        .light-ray {
+            position: absolute;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, transparent, var(--gold), transparent);
+            opacity: 0.3;
+            animation: rayMove 3s ease-in-out infinite;
+        }
+        
+        @keyframes rayMove {
+            0%, 100% { transform: translateX(0); opacity: 0.3; }
+            50% { transform: translateX(20px); opacity: 0.6; }
+        }
+        
+        .dark-shadow {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(231, 76, 60, 0.3), transparent);
+            border-radius: 50%;
+            animation: shadowPulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes shadowPulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.5; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 60px 30px;
+            }
+            
+            .split-content,
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .slide-split::before {
+                left: 0;
+                top: 50%;
+                width: 100%;
+                height: 4px;
+            }
+            
+            .split-side {
+                padding: 40px 20px;
+            }
+            
+            .nav-arrows {
+                right: 20px;
+            }
+            
+            .slide-counter {
+                bottom: 20px;
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Arrows -->
+    <div class="nav-arrows">
+        <div class="nav-arrow" onclick="scrollToPrevious()">↑</div>
+        <div class="nav-arrow" onclick="scrollToNext()">↓</div>
+    </div>
+    
+    <!-- Slide Counter -->
+    <div class="slide-counter">
+        <span id="current-slide">01</span> / <span id="total-slides">10</span>
+    </div>
+    
+    <!-- Slide 1: Title - Split Good vs Evil -->
+    <section class="slide slide-split" id="slide-1">
+        <div class="light-ray" style="left: 20%;"></div>
+        <div class="dark-shadow" style="right: 15%; top: 20%;"></div>
+        <div class="split-content">
+            <div class="split-side split-light">
+                <h1 class="main-title title-good">
+                    ДОБРО<br>
+                    ЕТИКА<br>
+                    ВІДПОВІДАЛЬНІСТЬ
+                </h1>
+            </div>
+            <div class="split-side split-dark">
+                <h1 class="main-title title-evil">
+                    ЗЛО<br>
+                    БЕЗВІДПОВІДАЛЬНІСТЬ<br>
+                    ЕГОЇЗМ
+                </h1>
+            </div>
+        </div>
+        <p class="subtitle" style="position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); color: var(--gold);">
+            Прикладні проблеми етики науки
+        </p>
+    </section>
+    
+    <!-- Slide 2: Наука в ціннісному вимірі - Light -->
+    <section class="slide slide-light" id="slide-2">
+        <div class="light-ray" style="left: 30%;"></div>
+        <div class="content">
+            <h2 class="section-title section-title-light">Наука в ціннісному вимірі</h2>
+            
+            <div class="card card-light">
+                <h3 class="card-title card-title-light">Ціннісний вимір науки</h3>
+                <p class="card-content">
+                    Наука не існує у вакуумі — вона завжди пов'язана з цінностями та інтересами суспільства. Ціннісний вимір науки визначає, як наукові знання використовуються, які пріоритети встановлюються у дослідженнях, та які наслідки вони мають для людства.
+                </p>
+            </div>
+            
+            <div class="card card-light">
+                <h3 class="card-title card-title-light">Основні підходи до науки</h3>
+                <ul class="concept-list concept-list-light">
+                    <li><strong>Гуманізм</strong> — наука на службі людства, пріоритет людських цінностей</li>
+                    <li><strong>Антисцієнтизм</strong> — критичне ставлення до надмірної ролі науки</li>
+                    <li><strong>Етична наука</strong> — наука з моральними обмеженнями та відповідальністю</li>
+                    <li><strong>Соціальна відповідальність</strong> — врахування наслідків для суспільства</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 3: Сцієнтизм та технократизм - Dark -->
+    <section class="slide slide-dark" id="slide-3">
+        <div class="dark-shadow" style="left: 20%; top: 15%;"></div>
+        <div class="content">
+            <h2 class="section-title section-title-dark">Сцієнтизм та технократизм</h2>
+            
+            <div class="card card-dark">
+                <h3 class="card-title card-title-dark">Сцієнтизм</h3>
+                <p class="card-content">
+                    Сцієнтизм — це перебільшена віра в можливості науки, вважання її єдиним джерелом істини та вирішення всіх проблем. Сцієнтизм ігнорує моральні та гуманістичні аспекти, ставлячи науковий прогрес вище за людські цінності.
+                </p>
+            </div>
+            
+            <div class="card card-dark">
+                <h3 class="card-title card-title-dark">Технократизм</h3>
+                <p class="card-content">
+                    Технократизм — це ідеологія, що вважає технічний прогрес та ефективність найвищими цінностями, часто ігноруючи соціальні, екологічні та моральні наслідки. Технократизм може призвести до дегуманізації та втрати контролю над технологіями.
+                </p>
+            </div>
+            
+            <div class="problem-box problem-box-dark">
+                <h4 class="problem-title">Проблема:</h4>
+                <p>Сцієнтизм та технократизм можуть призвести до використання науки та технологій без урахування моральних обмежень та наслідків для людства та природи.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 4: Гуманізм vs Сцієнтизм - Split -->
+    <section class="slide slide-split" id="slide-4">
+        <div class="split-content">
+            <div class="split-side split-light">
+                <h2 class="section-title" style="color: var(--light-text); border-bottom: 4px solid var(--light-accent); padding-bottom: 20px; margin-bottom: 40px;">
+                    Гуманізм
+                </h2>
+                <div class="card card-light">
+                    <h4 class="card-title card-title-light">Принципи</h4>
+                    <ul class="concept-list concept-list-light">
+                        <li>Людина — найвища цінність</li>
+                        <li>Наука на службі людства</li>
+                        <li>Моральні обмеження досліджень</li>
+                        <li>Відповідальність за наслідки</li>
+                        <li>Екологічна стійкість</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="split-side split-dark">
+                <h2 class="section-title" style="color: var(--dark-text); border-bottom: 4px solid var(--dark-accent); padding-bottom: 20px; margin-bottom: 40px;">
+                    Сцієнтизм
+                </h2>
+                <div class="card card-dark">
+                    <h4 class="card-title card-title-dark">Ризики</h4>
+                    <ul class="concept-list concept-list-dark">
+                        <li>Надмірна віра в науку</li>
+                        <li>Ігнорування моральних аспектів</li>
+                        <li>Наука як самоціль</li>
+                        <li>Відсутність етичних обмежень</li>
+                        <li>Дегуманізація суспільства</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 5: Етичні проблеми науки - Light -->
+    <section class="slide slide-light" id="slide-5">
+        <div class="light-ray" style="left: 25%;"></div>
+        <div class="content">
+            <h2 class="section-title section-title-light">Етичні проблеми науки<br>у контексті сучасності</h2>
+            
+            <div class="comparison-grid">
+                <div class="comparison-box comparison-good">
+                    <h3 class="comparison-title">Етичні рішення</h3>
+                    <ul class="concept-list concept-list-light">
+                        <li>Відкритість результатів досліджень</li>
+                        <li>Честність у публікаціях</li>
+                        <li>Дотримання авторських прав</li>
+                        <li>Етичні експерименти</li>
+                        <li>Соціальна відповідальність</li>
+                    </ul>
+                </div>
+                
+                <div class="comparison-box comparison-evil">
+                    <h3 class="comparison-title">Етичні порушення</h3>
+                    <ul class="concept-list concept-list-dark">
+                        <li>Фальсифікація даних</li>
+                        <li>Плагіат та крадіжка ідей</li>
+                        <li>Експерименти на людях без згоди</li>
+                        <li>Приховування небезпечних результатів</li>
+                        <li>Використання науки для шкоди</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 6: Моральні ідеали наукового середовища - Dark -->
+    <section class="slide slide-dark" id="slide-6">
+        <div class="dark-shadow" style="right: 10%; top: 10%;"></div>
+        <div class="content">
+            <h2 class="section-title section-title-dark">Моральні ідеали<br>наукового середовища</h2>
+            
+            <div class="card card-dark">
+                <h3 class="card-title card-title-dark">Етос науки</h3>
+                <p class="card-content">
+                    Етос науки — це система моральних норм та принципів, що регулюють наукову діяльність. Він включає чесність, об'єктивність, критичність, відкритість, універсалізм та орієнтованість на спільне благо.
+                </p>
+            </div>
+            
+            <div class="card card-dark">
+                <h3 class="card-title card-title-dark">Принципи етики наукового співтовариства</h3>
+                <ul class="concept-list concept-list-dark">
+                    <li><strong>Універсалізм</strong> — істина не залежить від особистих характеристик вченого</li>
+                    <li><strong>Комунізм</strong> — наукові знання є спільним надбанням</li>
+                    <li><strong>Безкорисливість</strong> — наука заради знання, а не особистої вигоди</li>
+                    <li><strong>Організований скептицизм</strong> — критична перевірка результатів</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 7: Етика вченого - Split -->
+    <section class="slide slide-split" id="slide-7">
+        <div class="split-content">
+            <div class="split-side split-light">
+                <h2 class="section-title" style="color: var(--light-text); border-bottom: 4px solid var(--light-accent); padding-bottom: 20px; margin-bottom: 40px;">
+                    Відповідальний вчений
+                </h2>
+                <div class="card card-light">
+                    <h4 class="card-title card-title-light">Обов'язки</h4>
+                    <ul class="concept-list concept-list-light">
+                        <li>Честність у дослідженнях</li>
+                        <li>Відкритість результатів</li>
+                        <li>Відповідальність за наслідки</li>
+                        <li>Дотримання етичних стандартів</li>
+                        <li>Повага до колег та суспільства</li>
+                        <li>Екологічна свідомість</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="split-side split-dark">
+                <h2 class="section-title" style="color: var(--dark-text); border-bottom: 4px solid var(--dark-accent); padding-bottom: 20px; margin-bottom: 40px;">
+                    Безвідповідальний вчений
+                </h2>
+                <div class="card card-dark">
+                    <h4 class="card-title card-title-dark">Порушення</h4>
+                    <ul class="concept-list concept-list-dark">
+                        <li>Фальсифікація даних</li>
+                        <li>Приховування результатів</li>
+                        <li>Ігнорування наслідків</li>
+                        <li>Порушення етичних норм</li>
+                        <li>Егоїстичні інтереси</li>
+                        <li>Екологічна безвідповідальність</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 8: Етика академічної доброчесності - Light -->
+    <section class="slide slide-light" id="slide-8">
+        <div class="light-ray" style="left: 40%;"></div>
+        <div class="content">
+            <h2 class="section-title section-title-light">Етика академічної<br>доброчесності</h2>
+            
+            <div class="card card-light">
+                <h3 class="card-title card-title-light">Основні вимоги</h3>
+                <ul class="concept-list concept-list-light">
+                    <li><strong>Честність</strong> — правдивість у всіх аспектах наукової діяльності</li>
+                    <li><strong>Довіра</strong> — здатність покладатися на результати інших дослідників</li>
+                    <li><strong>Справедливість</strong> — об'єктивна оцінка внеску інших</li>
+                    <li><strong>Відповідальність</strong> — готовність відповідати за свої дії</li>
+                    <li><strong>Повага</strong> — повага до прав та гідності інших</li>
+                    <li><strong>Громадянська відповідальність</strong> — діяльність на благо суспільства</li>
+                </ul>
+            </div>
+            
+            <div class="problem-box problem-box-light">
+                <h4 class="problem-title">Проблема плагіату та фальсифікації</h4>
+                <p>Плагіат та фальсифікація даних є серйозними порушеннями академічної доброчесності, що підривають довіру до науки та завдають шкоди науковій спільноті та суспільству.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 9: Відповідальність вченого - Dark -->
+    <section class="slide slide-dark" id="slide-9">
+        <div class="dark-shadow" style="left: 15%; bottom: 10%;"></div>
+        <div class="content">
+            <h2 class="section-title section-title-dark">Відповідальність вченого</h2>
+            
+            <div class="card card-dark">
+                <h3 class="card-title card-title-dark">Хто несе відповідальність?</h3>
+                <p class="card-content" style="font-size: clamp(1.1rem, 2vw, 1.4rem); line-height: 2;">
+                    Це складне питання, що не має однозначної відповіді. Відповідальність лежить на вченому, який розробив дослідження, на установі, що фінансувала проект, на суспільстві, що використовує результати, та на політичних структурах, що приймають рішення про застосування. Всі сторони несуть спільну відповідальність.
+                </p>
+            </div>
+            
+            <div class="card card-dark">
+                <h3 class="card-title card-title-dark">Свобода наукового пошуку vs Етика відповідальності</h3>
+                <p class="card-content">
+                    Свобода наукового пошуку є важливою цінністю, але вона має бути збалансована з етикою відповідальності. Вчений має право досліджувати, але також має обов'язок враховувати можливі наслідки та діяти відповідально перед суспільством та майбутніми поколіннями.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Slide 10: Висновки - Split -->
+    <section class="slide slide-split" id="slide-10">
+        <div class="light-ray" style="left: 30%;"></div>
+        <div class="dark-shadow" style="right: 20%; top: 25%;"></div>
+        <div class="split-content">
+            <div class="split-side split-light">
+                <h2 class="section-title" style="color: var(--light-text); border-bottom: 4px solid var(--light-accent); padding-bottom: 20px; margin-bottom: 40px;">
+                    Шлях до етичної науки
+                </h2>
+                <div class="card card-light">
+                    <p class="card-content" style="font-size: clamp(1.2rem, 2.5vw, 1.6rem); text-align: center; line-height: 2;">
+                        Етична наука — це наука, що діє з повагою до людства, природи та майбутніх поколінь. Вона поєднує свободу дослідження з відповідальністю за наслідки.
+                    </p>
+                </div>
+            </div>
+            <div class="split-side split-dark">
+                <h2 class="section-title" style="color: var(--dark-text); border-bottom: 4px solid var(--dark-accent); padding-bottom: 20px; margin-bottom: 40px;">
+                    Загрози неетичної науки
+                </h2>
+                <div class="card card-dark">
+                    <p class="card-content" style="font-size: clamp(1.2rem, 2.5vw, 1.6rem); text-align: center; line-height: 2;">
+                        Наука без етики може призвести до руйнування, дегуманізації та втрати контролю. Відповідальність вченого — це не обмеження, а гарантія того, що наука служить добру.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+        
+        document.getElementById('total-slides').textContent = String(totalSlides).padStart(2, '0');
+        
+        // Update slide counter
+        function updateSlideCounter() {
+            const scrollPosition = window.scrollY + window.innerHeight / 2;
+            slides.forEach((slide, index) => {
+                const slideTop = slide.offsetTop;
+                const slideBottom = slideTop + slide.offsetHeight;
+                if (scrollPosition >= slideTop && scrollPosition < slideBottom) {
+                    currentSlide = index;
+                    document.getElementById('current-slide').textContent = String(index + 1).padStart(2, '0');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', updateSlideCounter);
+        updateSlideCounter();
+        
+        // Navigation functions
+        function scrollToNext() {
+            if (currentSlide < totalSlides - 1) {
+                slides[currentSlide + 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        
+        function scrollToPrevious() {
+            if (currentSlide > 0) {
+                slides[currentSlide - 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+                e.preventDefault();
+                scrollToNext();
+            } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+                e.preventDefault();
+                scrollToPrevious();
+            }
+        });
+        
+        // Touch/swipe support
+        let touchStartY = 0;
+        let touchEndY = 0;
+        
+        document.addEventListener('touchstart', (e) => {
+            touchStartY = e.changedTouches[0].screenY;
+        });
+        
+        document.addEventListener('touchend', (e) => {
+            touchEndY = e.changedTouches[0].screenY;
+            handleSwipe();
+        });
+        
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartY - touchEndY;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    scrollToNext();
+                } else {
+                    scrollToPrevious();
+                }
+            }
+        }
+    </script>
+</body>
+</html>

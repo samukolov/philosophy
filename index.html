@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Філософія науки та професійна етика - Головна</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #e8e6e1;
+            min-height: 100vh;
+            padding: 30px 20px;
+            color: #2c2c2c;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 2px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border: 1px solid #c4c0b8;
+        }
+        
+        .header {
+            background: #6b6b6b;
+            color: #ffffff;
+            padding: 35px 40px;
+            text-align: center;
+            border-bottom: 2px solid #5a5a5a;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #3d3d3d;
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #c0c0c0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title::before {
+            content: '📁';
+            font-size: 1.8rem;
+        }
+        
+        .file-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .file-item {
+            background: #fafafa;
+            border: 1px solid #d0d0d0;
+            border-radius: 2px;
+            padding: 16px;
+            transition: background 0.15s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .file-item:hover {
+            background: #f0f0f0;
+            border-color: #999999;
+        }
+        
+        .file-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .file-name {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #2c2c2c;
+            margin-bottom: 4px;
+            word-break: break-word;
+        }
+        
+        .file-path {
+            font-size: 0.75rem;
+            color: #666666;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .folder-item {
+            background: #f5f5f5;
+            border: 1px solid #c0c0c0;
+            border-radius: 2px;
+            padding: 16px;
+            transition: background 0.15s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .folder-item:hover {
+            background: #ebebeb;
+            border-color: #999999;
+        }
+        
+        .folder-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .folder-name {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #2c2c2c;
+            margin-bottom: 4px;
+        }
+        
+        .folder-count {
+            font-size: 0.75rem;
+            color: #666666;
+        }
+        
+        .quick-links {
+            background: #f8f8f8;
+            border-radius: 2px;
+            padding: 25px;
+            margin-bottom: 35px;
+            border: 1px solid #d0d0d0;
+        }
+        
+        .quick-links h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #3d3d3d;
+            margin-bottom: 18px;
+        }
+        
+        .quick-links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .quick-link {
+            background: white;
+            border: 1px solid #d0d0d0;
+            border-radius: 2px;
+            padding: 12px;
+            text-decoration: none;
+            color: #2c2c2c;
+            transition: background 0.15s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quick-link:hover {
+            border-color: #999999;
+            background: #f5f5f5;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .quick-link-icon {
+            font-size: 1.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .file-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Філософія науки та професійна етика</h1>
+            <p>Веб-ресурси для навчання та досліджень</p>
+        </div>
+        
+        <div class="content">
+            <!-- Quick Links -->
+            <div class="quick-links">
+                <h2>⚡ Швидкий доступ</h2>
+                <div class="quick-links-grid">
+                    <a href="essay/essay.html" target="_blank" class="quick-link">
+                        <span class="quick-link-icon">📝</span>
+                        <span>Есе</span>
+                    </a>
+                    <a href="essay/cases.html" target="_blank" class="quick-link">
+                        <span class="quick-link-icon">📰</span>
+                        <span>Практичні кейси</span>
+                    </a>
+                    <a href="#presentations" class="quick-link">
+                        <span class="quick-link-icon">📊</span>
+                        <span>Презентації</span>
+                    </a>
+                    <a href="answers/final.html" target="_blank" class="quick-link">
+                        <span class="quick-link-icon">❓</span>
+                        <span>Підсумкові питання</span>
+                    </a>
+                    <a href="notes/index.html" target="_blank" class="quick-link">
+                        <span class="quick-link-icon">📖</span>
+                        <span>Конспекти</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Main Files -->
+            <div class="section">
+                <h2 class="section-title">Основні документи</h2>
+                <div class="file-grid">
+                    <a href="essay/essay.html" target="_blank" class="file-item">
+                        <span class="file-icon">📝</span>
+                        <div class="file-name">Есе: Відповідальність за наслідки досліджень</div>
+                        <div class="file-path">essay/essay.html</div>
+                    </a>
+                    <a href="essay/cases.html" target="_blank" class="file-item">
+                        <span class="file-icon">📰</span>
+                        <div class="file-name">Практичні кейси: Дилеми</div>
+                        <div class="file-path">essay/cases.html</div>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Presentations -->
+            <div class="section" id="presentations">
+                <h2 class="section-title">Презентації</h2>
+                <div class="file-grid">
+                    <a href="presentations/topic1.html" target="_blank" class="file-item">
+                        <span class="file-icon">📊</span>
+                        <div class="file-name">Тема 1: Філософія і наука</div>
+                        <div class="file-path">presentations/topic1.html</div>
+                    </a>
+                    <a href="presentations/topic2.html" target="_blank" class="file-item">
+                        <span class="file-icon">📊</span>
+                        <div class="file-name">Тема 2: Історія науки</div>
+                        <div class="file-path">presentations/topic2.html</div>
+                    </a>
+                    <a href="presentations/topic3.html" target="_blank" class="file-item">
+                        <span class="file-icon">📊</span>
+                        <div class="file-name">Тема 3: Наукове пізнання</div>
+                        <div class="file-path">presentations/topic3.html</div>
+                    </a>
+                    <a href="presentations/topic4.html" target="_blank" class="file-item">
+                        <span class="file-icon">📊</span>
+                        <div class="file-name">Тема 4: Методологія</div>
+                        <div class="file-path">presentations/topic4.html</div>
+                    </a>
+                    <a href="presentations/topic5.html" target="_blank" class="file-item">
+                        <span class="file-icon">📊</span>
+                        <div class="file-name">Тема 5: Етика</div>
+                        <div class="file-path">presentations/topic5.html</div>
+                    </a>
+                    <a href="presentations/topic6.html" target="_blank" class="file-item">
+                        <span class="file-icon">📊</span>
+                        <div class="file-name">Тема 6: Професійна етика</div>
+                        <div class="file-path">presentations/topic6.html</div>
+                    </a>
+                    <a href="presentations/topic7.html" target="_blank" class="file-item">
+                        <span class="file-icon">📊</span>
+                        <div class="file-name">Тема 7: Етика науки</div>
+                        <div class="file-path">presentations/topic7.html</div>
+                    </a>
+                    <a href="presentations/topic8.html" target="_blank" class="file-item">
+                        <span class="file-icon">📊</span>
+                        <div class="file-name">Тема 8: Етика сучасності</div>
+                        <div class="file-path">presentations/topic8.html</div>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Answers -->
+            <div class="section">
+                <h2 class="section-title">Відповіді на питання</h2>
+                <div class="file-grid">
+                    <a href="answers/topic1.html" target="_blank" class="file-item">
+                        <span class="file-icon">❓</span>
+                        <div class="file-name">Тема 1: Відповіді</div>
+                        <div class="file-path">answers/topic1.html</div>
+                    </a>
+                    <a href="answers/topic2.html" target="_blank" class="file-item">
+                        <span class="file-icon">❓</span>
+                        <div class="file-name">Тема 2: Відповіді</div>
+                        <div class="file-path">answers/topic2.html</div>
+                    </a>
+                    <a href="answers/topic3.html" target="_blank" class="file-item">
+                        <span class="file-icon">❓</span>
+                        <div class="file-name">Тема 3: Відповіді</div>
+                        <div class="file-path">answers/topic3.html</div>
+                    </a>
+                    <a href="answers/topic4.html" target="_blank" class="file-item">
+                        <span class="file-icon">❓</span>
+                        <div class="file-name">Тема 4: Відповіді</div>
+                        <div class="file-path">answers/topic4.html</div>
+                    </a>
+                    <a href="answers/topic5.html" target="_blank" class="file-item">
+                        <span class="file-icon">❓</span>
+                        <div class="file-name">Тема 5: Відповіді</div>
+                        <div class="file-path">answers/topic5.html</div>
+                    </a>
+                    <a href="answers/topic6.html" target="_blank" class="file-item">
+                        <span class="file-icon">❓</span>
+                        <div class="file-name">Тема 6: Відповіді</div>
+                        <div class="file-path">answers/topic6.html</div>
+                    </a>
+                    <a href="answers/topic7.html" target="_blank" class="file-item">
+                        <span class="file-icon">❓</span>
+                        <div class="file-name">Тема 7: Відповіді</div>
+                        <div class="file-path">answers/topic7.html</div>
+                    </a>
+                    <a href="answers/topic8.html" target="_blank" class="file-item">
+                        <span class="file-icon">❓</span>
+                        <div class="file-name">Тема 8: Відповіді</div>
+                        <div class="file-path">answers/topic8.html</div>
+                    </a>
+                    <a href="answers/final.html" target="_blank" class="file-item">
+                        <span class="file-icon">📋</span>
+                        <div class="file-name">Підсумкові питання (50)</div>
+                        <div class="file-path">answers/final.html</div>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Notes -->
+            <div class="section">
+                <h2 class="section-title">Конспекти першоджерел</h2>
+                <div class="file-grid">
+                    <a href="notes/index.html" target="_blank" class="folder-item">
+                        <span class="folder-icon">📚</span>
+                        <div class="folder-name">Всі конспекти</div>
+                        <div class="folder-count">Індекс конспектів</div>
+                    </a>
+                    <a href="notes/zbirka.html" target="_blank" class="file-item">
+                        <span class="file-icon">📓</span>
+                        <div class="file-name">Збірка конспектів</div>
+                        <div class="file-path">notes/zbirka.html</div>
+                    </a>
+                    <a href="notes/1_weber.html" target="_blank" class="file-item">
+                        <span class="file-icon">📄</span>
+                        <div class="file-name">1. Макс Вебер</div>
+                        <div class="file-path">notes/1_weber.html</div>
+                    </a>
+                    <a href="notes/2_kuhn.html" target="_blank" class="file-item">
+                        <span class="file-icon">📄</span>
+                        <div class="file-name">2. Томас Кун</div>
+                        <div class="file-path">notes/2_kuhn.html</div>
+                    </a>
+                    <a href="notes/3_holton.html" target="_blank" class="file-item">
+                        <span class="file-icon">📄</span>
+                        <div class="file-name">3. Джеральд Холтон</div>
+                        <div class="file-path">notes/3_holton.html</div>
+                    </a>
+                    <a href="notes/4_feyerabend.html" target="_blank" class="file-item">
+                        <span class="file-icon">📄</span>
+                        <div class="file-name">4. Пол Феєрабенд</div>
+                        <div class="file-path">notes/4_feyerabend.html</div>
+                    </a>
+                    <a href="notes/5_merton.html" target="_blank" class="file-item">
+                        <span class="file-icon">📄</span>
+                        <div class="file-name">5. Роберт Мертон</div>
+                        <div class="file-path">notes/5_merton.html</div>
+                    </a>
+                    <a href="notes/6_vernadsky.html" target="_blank" class="file-item">
+                        <span class="file-icon">📄</span>
+                        <div class="file-name">6. Володимир Вернадський</div>
+                        <div class="file-path">notes/6_vernadsky.html</div>
+                    </a>
+                    <a href="notes/7_jonas.html" target="_blank" class="file-item">
+                        <span class="file-icon">📄</span>
+                        <div class="file-name">7. Ганс Йонас</div>
+                        <div class="file-path">notes/7_jonas.html</div>
+                    </a>
+                    <a href="notes/8_schweitzer.html" target="_blank" class="file-item">
+                        <span class="file-icon">📄</span>
+                        <div class="file-name">8. Альберт Швейцер</div>
+                        <div class="file-path">notes/8_schweitzer.html</div>
+                    </a>
+                    <a href="notes/9_kopnin.html" target="_blank" class="file-item">
+                        <span class="file-icon">📄</span>
+                        <div class="file-name">9. Павло Копнін</div>
+                        <div class="file-path">notes/9_kopnin.html</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
